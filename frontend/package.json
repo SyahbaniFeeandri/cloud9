@@ -1,7 +1,7 @@
 {
-  "name": "fincloud-frontend",
+  "name": "cloud9-frontend",
   "version": "1.0.0",
-  "description": "FinCloud - Cloud-Based Financial Management and Monitoring Platform Frontend UI",
+  "description": "Cloud9 - Cloud-Based Financial Management and Monitoring Platform Frontend UI",
   "main": "index.html",
   "type": "module",
   "scripts": {
@@ -11,12 +11,12 @@
     "test": "node --test \"tests/**/*.test.js\""
   },
   "keywords": [
-    "fincloud",
+    "cloud9",
     "financial",
     "dashboard",
     "transactions",
     "reports"
   ],
-  "author": "FinCloud Team",
+  "author": "Cloud9 Team",
   "license": "MIT"
 }

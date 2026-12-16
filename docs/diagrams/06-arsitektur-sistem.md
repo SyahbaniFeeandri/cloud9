@@ -1,6 +1,6 @@
-# Diagram & Spesifikasi Arsitektur Sistem FinCloud
+# Diagram & Spesifikasi Arsitektur Sistem Cloud9
 
-Dokumen ini menjelaskan arsitektur sistem **FinCloud (Cloud-Based Financial Management & Monitoring Platform)** yang dikembangkan oleh tim **Cloud9**. Arsitektur ini mengadopsi pola *layered cloud-native architecture* yang memisahkan antarmuka pengguna, reverse proxy, layanan backend, persistensi data relasional, penyimpanan berkas objek, dan sistem observabilitas.
+Dokumen ini menjelaskan arsitektur sistem **Cloud9 (Cloud-Based Financial Management & Monitoring Platform)** yang dikembangkan oleh tim **Cloud9**. Arsitektur ini mengadopsi pola *layered cloud-native architecture* yang memisahkan antarmuka pengguna, reverse proxy, layanan backend, persistensi data relasional, penyimpanan berkas objek, dan sistem observabilitas.
 
 ---
 
@@ -9,7 +9,7 @@ Dokumen ini menjelaskan arsitektur sistem **FinCloud (Cloud-Based Financial Mana
 ```mermaid
 flowchart TB
     %% =========================================================================
-    %% FINCLOUD SYSTEM ARCHITECTURE DIAGRAM
+    %% CLOUD9 SYSTEM ARCHITECTURE DIAGRAM
     %% Components: Frontend, Nginx, Backend, MariaDB, MinIO,
     %%             Prometheus, Node Exporter, cAdvisor, Loki, Promtail, Grafana
     %% =========================================================================
@@ -27,8 +27,8 @@ flowchart TB
 
     subgraph APP_TIER [" ⚙️ APPLICATION & LOGIC TIER "]
         direction TB
-        FrontendSPA["💻 FinCloud Frontend SPA<br/>HTML5, Vanilla CSS, JS ES6<br/>Internal Port: 80 (static)"]
-        BackendAPI["⚡ FinCloud Backend API<br/>RESTful Service & Business Logic<br/>Internal Port: 5000<br/>• JWT Authentication & RBAC<br/>• Transaction CRUD & Report Analytics<br/>• S3 Client SDK (Upload Manager)<br/>• Metrics Exporter (/metrics)"]
+        FrontendSPA["💻 Cloud9 Frontend SPA<br/>HTML5, Vanilla CSS, JS ES6<br/>Internal Port: 80 (static)"]
+        BackendAPI["⚡ Cloud9 Backend API<br/>RESTful Service & Business Logic<br/>Internal Port: 5000<br/>• JWT Authentication & RBAC<br/>• Transaction CRUD & Report Analytics<br/>• S3 Client SDK (Upload Manager)<br/>• Metrics Exporter (/metrics)"]
     end
 
     subgraph STORAGE_TIER [" 💾 PERSISTENCE & STORAGE TIER "]
@@ -110,10 +110,10 @@ flowchart TB
 | **MinIO** | Object Storage (S3-Compatible) | `9000` (API)<br/>`9001` (Console) | Penyimpanan objek terdistribusi berkinerja tinggi untuk berkas biner non-relasional, seperti gambar struk bukti pembayaran (*receipts*), faktur, atau dokumen PDF transaksi dalam bucket `fincloud-receipts`. |
 | **Prometheus** | Monitoring & Alerting | `9090` | *Time-series metrics engine* yang melakukan *pull/scraping* 4 job (backend `/metrics`, self-scrape, Node Exporter, cAdvisor) setiap 15 detik. Menyediakan *PromQL engine*, penyimpanan TSDB 15 hari, serta evaluasi 10 *alerting rules* (`infra/prometheus/alert.rules.yml`). |
 | **Node Exporter** | Host Metrics | `9100` | Mengekspos metrik tingkat host (CPU, memory, filesystem, network) dari `/proc` dan `/sys` Docker host untuk di-scrape Prometheus. |
-| **cAdvisor** | Container Metrics | `8081` | Mengekspos metrik per container (CPU, memory working set, filesystem, status) sehingga konsumsi tiap service FinCloud dapat dipantau. |
+| **cAdvisor** | Container Metrics | `8081` | Mengekspos metrik per container (CPU, memory working set, filesystem, status) sehingga konsumsi tiap service Cloud9 dapat dipantau. |
 | **Loki** | Log Aggregation | `3100` | Mengagregasi log seluruh container dengan penyimpanan filesystem dan retensi 7 hari. Menjadi datasource LogQL di Grafana. |
 | **Promtail** | Log Shipper | internal | Menemukan container lewat Docker socket, memberi label `service`/`container`/`stream`, lalu mengirim log ke Loki. |
-| **Grafana** | Visualisasi & Observabilitas | `3001` | Antarmuka visual analitik metrik dan log real-time. Tiga dashboard ter-provision otomatis: **FinCloud Overview** (*RED metrics*), **Infrastructure & Containers**, dan **Logs & Audit Trail** (Prometheus + Loki). |
+| **Grafana** | Visualisasi & Observabilitas | `3001` | Antarmuka visual analitik metrik dan log real-time. Tiga dashboard ter-provision otomatis: **Cloud9 Overview** (*RED metrics*), **Infrastructure & Containers**, dan **Logs & Audit Trail** (Prometheus + Loki). |
 
 ---
 

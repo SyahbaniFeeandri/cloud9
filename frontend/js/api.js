@@ -1,5 +1,5 @@
 /**
- * FinCloud HTTP client.
+ * Cloud9 HTTP client.
  * Single place for JWT headers, JSON parsing, timeouts and API errors.
  */
 
@@ -125,7 +125,7 @@ async function request(path, options = {}) {
       throw new ApiError('Permintaan melebihi batas waktu. Silakan coba lagi.', 0, error);
     }
     throw new ApiError(
-      'Tidak dapat terhubung ke server FinCloud. Pastikan backend berjalan.',
+      'Tidak dapat terhubung ke server Cloud9. Pastikan backend berjalan.',
       0,
       error
     );
@@ -147,7 +147,7 @@ async function request(path, options = {}) {
     // an expired session.
     if (response.status === 401 && auth && token && !silent401) {
       window.dispatchEvent(
-        new CustomEvent('fincloud:unauthorized', {
+        new CustomEvent('cloud9:unauthorized', {
           detail: {
             status: response.status,
             message: data?.message || 'Invalid or expired token'

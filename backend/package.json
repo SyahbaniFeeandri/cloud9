@@ -1,7 +1,7 @@
 {
-  "name": "fincloud-backend",
+  "name": "cloud9-backend",
   "version": "1.0.0",
-  "description": "FinCloud Financial Management Platform REST API with MariaDB",
+  "description": "Cloud9 Financial Management Platform REST API with MariaDB",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

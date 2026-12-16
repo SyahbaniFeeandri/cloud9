@@ -1,12 +1,12 @@
-# Infrastruktur Finansial & Komputasi Cloud FinCloud (Cloud9)
+# Infrastruktur Finansial & Komputasi Cloud — Cloud9
 
-> Dokumen teknis untuk menjelaskan **infrastruktur finansial** (domain data, aturan bisnis, dan alur dana) serta **infrastruktur komputasi/cloud** (runtime, jaringan, penyimpanan, observability, dan operasional) pada platform FinCloud/Cloud9.
+> Dokumen teknis untuk menjelaskan **infrastruktur finansial** (domain data, aturan bisnis, dan alur dana) serta **infrastruktur komputasi/cloud** (runtime, jaringan, penyimpanan, observability, dan operasional) pada platform Cloud9.
 >
 > Disusun dari kondisi repositori setelah sinkronisasi branch `FeeandriDev` ke `main` (November 2026). Seluruh angka, port, nama metrik, dan konfigurasi di dokumen ini mengacu pada file sumber yang tercantum di bagian [Referensi](#11-referensi).
 
 | Metadata | Nilai |
 |---|---|
-| Nama platform | FinCloud / Cloud9 |
+| Nama platform | Cloud9 |
 | Jenis aplikasi | Financial management & monitoring platform (SPA + REST API) |
 | Frontend | HTML5, Vanilla CSS, ES6 Modules |
 | Backend | Node.js 22, Express 4 |
@@ -37,7 +37,7 @@
 
 ## 1. Ringkasan Eksekutif
 
-FinCloud terdiri dari dua lapisan yang saling terkait:
+Cloud9 terdiri dari dua lapisan yang saling terkait:
 
 1. **Infrastruktur finansial** — bagaimana data keuangan dimodelkan, divalidasi, disimpan, diagregasi, dan diaudit.
    - 6 tabel utama: `roles`, `users`, `categories`, `transactions`, `receipts`, `audit_logs`.
@@ -332,20 +332,20 @@ Setiap baris menyimpan `user_id`, `action`, `entity`, `entity_id`, `details`, `i
 flowchart LR
     subgraph Host["Docker Host"]
         subgraph Public["Public edge"]
-            NG["fincloud-nginx<br/>8080:80 • 8443:443"]
+            NG["cloud9-nginx<br/>8080:80 • 8443:443"]
         end
 
-        subgraph Net["fincloud-network (bridge)"]
-            FE["fincloud-frontend :80"]
-            BE["fincloud-backend :5000"]
-            DB["fincloud-mariadb :3306"]
-            MO["fincloud-minio :9000 / :9001"]
-            PR["fincloud-prometheus :9090"]
-            LK["fincloud-loki :3100"]
-            PT["fincloud-promtail"]
-            GF["fincloud-grafana :3000"]
-            NE["fincloud-node-exporter :9100"]
-            CA["fincloud-cadvisor :8080"]
+        subgraph Net["cloud9-network (bridge)"]
+            FE["cloud9-frontend :80"]
+            BE["cloud9-backend :5000"]
+            DB["cloud9-mariadb :3306"]
+            MO["cloud9-minio :9000 / :9001"]
+            PR["cloud9-prometheus :9090"]
+            LK["cloud9-loki :3100"]
+            PT["cloud9-promtail"]
+            GF["cloud9-grafana :3000"]
+            NE["cloud9-node-exporter :9100"]
+            CA["cloud9-cadvisor :8080"]
         end
 
         subgraph Vols["Named Volumes"]
@@ -381,18 +381,18 @@ flowchart LR
 
 | # | Service | Container | Image | Port internal | Port host | Fungsi |
 |---:|---|---|---|---|---|---|
-| 1 | `mariadb` | `fincloud-mariadb` | `mariadb:11` | 3306 | `127.0.0.1:3306` | Database relasional |
-| 2 | `backend` | `fincloud-backend` | build `node:22-alpine` | 5000 | `127.0.0.1:5000` | REST API, JWT, metrik, presigning |
-| 3 | `minio` | `fincloud-minio` | `pgsty/minio` | 9000 / 9001 | `127.0.0.1:9000` / `9001` | Object storage + console |
-| 4 | `frontend` | `fincloud-frontend` | build `nginx:alpine` | 80 | — | Serve SPA statis |
-| 5 | `certs` | `fincloud-certs` | `alpine/openssl:3.3.3` | — | — | Generate self-signed TLS (one-shot) |
-| 6 | `nginx` | `fincloud-nginx` | `nginx:alpine` | 80 / 443 | `8080` / `8443` | Edge proxy, TLS, routing |
-| 7 | `node-exporter` | `fincloud-node-exporter` | `prom/node-exporter:v1.8.2` | 9100 | `127.0.0.1:9100` | Metrik host |
-| 8 | `cadvisor` | `fincloud-cadvisor` | `gcr.io/cadvisor/cadvisor:v0.52.0` | 8080 | `127.0.0.1:8081` | Metrik container |
-| 9 | `prometheus` | `fincloud-prometheus` | `prom/prometheus:v2.55.1` | 9090 | `127.0.0.1:9090` | Scrape & evaluasi alert |
-| 10 | `loki` | `fincloud-loki` | `grafana/loki:3.2.1` | 3100 | `127.0.0.1:3100` | Agregasi log |
-| 11 | `promtail` | `fincloud-promtail` | `grafana/promtail:3.2.0` | 9080 | — | Kirim log container ke Loki |
-| 12 | `grafana` | `fincloud-grafana` | `grafana/grafana:11.3.0` | 3000 | `127.0.0.1:3001` | Dashboard & eksplorasi log |
+| 1 | `mariadb` | `cloud9-mariadb` | `mariadb:11` | 3306 | `127.0.0.1:3306` | Database relasional |
+| 2 | `backend` | `cloud9-backend` | build `node:22-alpine` | 5000 | `127.0.0.1:5000` | REST API, JWT, metrik, presigning |
+| 3 | `minio` | `cloud9-minio` | `pgsty/minio` | 9000 / 9001 | `127.0.0.1:9000` / `9001` | Object storage + console |
+| 4 | `frontend` | `cloud9-frontend` | build `nginx:alpine` | 80 | — | Serve SPA statis |
+| 5 | `certs` | `cloud9-certs` | `alpine/openssl:3.3.3` | — | — | Generate self-signed TLS (one-shot) |
+| 6 | `nginx` | `cloud9-nginx` | `nginx:alpine` | 80 / 443 | `8080` / `8443` | Edge proxy, TLS, routing |
+| 7 | `node-exporter` | `cloud9-node-exporter` | `prom/node-exporter:v1.8.2` | 9100 | `127.0.0.1:9100` | Metrik host |
+| 8 | `cadvisor` | `cloud9-cadvisor` | `gcr.io/cadvisor/cadvisor:v0.52.0` | 8080 | `127.0.0.1:8081` | Metrik container |
+| 9 | `prometheus` | `cloud9-prometheus` | `prom/prometheus:v2.55.1` | 9090 | `127.0.0.1:9090` | Scrape & evaluasi alert |
+| 10 | `loki` | `cloud9-loki` | `grafana/loki:3.2.1` | 3100 | `127.0.0.1:3100` | Agregasi log |
+| 11 | `promtail` | `cloud9-promtail` | `grafana/promtail:3.2.0` | 9080 | — | Kirim log container ke Loki |
+| 12 | `grafana` | `cloud9-grafana` | `grafana/grafana:11.3.0` | 3000 | `127.0.0.1:3001` | Dashboard & eksplorasi log |
 
 **Urutan dependensi startup:**
 
@@ -408,7 +408,7 @@ flowchart LR
 
 - `backend` menunggu `mariadb` **healthy** dan `minio` started.
 - `nginx` menunggu `certs` selesai, `frontend`, `backend`, dan `minio`.
-- `certs` tidak membuat ulang sertifikat bila `fincloud.crt` dan `fincloud.key` sudah ada.
+- `certs` tidak membuat ulang sertifikat bila `cloud9.crt` dan `cloud9.key` sudah ada.
 
 ### 4.3 Edge Nginx
 
@@ -465,7 +465,7 @@ flowchart LR
 | Healthcheck | `healthcheck.sh --connect --innodb_initialized`, interval 10s, retry 10, start period 30s |
 | Koneksi backend | `DB_HOST=mariadb`, `DB_PORT=3306`, pool 10 koneksi, keep-alive |
 | Akses host | Hanya `127.0.0.1:3306` untuk tooling lokal |
-| Seed user | `user@fincloud.local`, `admin@fincloud.local` (password `password123`) |
+| Seed user | `user@cloud9.local`, `admin@cloud9.local` (password `password123`) |
 | Seed data | 6 transaksi contoh untuk user ID 1 + 3 audit log awal |
 
 **Catatan:** skrip inisialisasi hanya berjalan saat volume database masih kosong. Perubahan skema setelah volume terbentuk harus dilakukan sebagai migrasi manual.
@@ -498,13 +498,13 @@ flowchart LR
 | Serving | Container `nginx:alpine`, root `/usr/share/nginx/html` |
 | Cache | `index.html` selalu `no-store`; aset statis mengikuti default |
 | Routing | Hash router: `#/login`, `#/register`, `#/dashboard`, `#/transactions`, `#/reports`, `#/profile` |
-| Session | JWT di `localStorage` (`fincloud_token`), profil di `fincloud_current_user`, tema di `fincloud_theme` |
+| Session | JWT di `localStorage` (`cloud9_token`), profil di `cloud9_current_user`, tema di `cloud9_theme` |
 | Guard | Token ada + belum kedaluwarsa + user ada; jika tidak → hapus sesi & redirect `#/login` |
-| Deteksi API | `window.FINCLOUD_API_BASE` → `fincloud_api_base` → port dev (`3000/5173/5500/8000/4173`) memakai `http://<host>:5000/api` → selain itu `/api` |
+| Deteksi API | `window.CLOUD9_API_BASE` → `cloud9_api_base` → port dev (`3000/5173/5500/8000/4173`) memakai `http://<host>:5000/api` → selain itu `/api` |
 | HTTP client | Timeout request 20 detik, upload 60 detik, header Bearer otomatis |
-| 401 handling | Event `fincloud:unauthorized` → bersihkan sesi → login |
+| 401 handling | Event `cloud9:unauthorized` → bersihkan sesi → login |
 | Logout | Panggil `POST /api/auth/logout` (best-effort), lalu bersihkan token + user |
-| Data legacy | Key mock lama (`fincloud_transactions`, `fincloud_registered_users`) dihapus saat login/register |
+| Data legacy | Key mock lama (`cloud9_transactions`, `cloud9_registered_users`) dihapus saat login/register |
 
 ### 4.8 Jaringan, Port, dan Volume
 
@@ -686,15 +686,15 @@ Backend mengekspos `/metrics` (internal, tidak lewat edge) memakai `prom-client`
 
 | Metrik | Tipe | Label | Makna |
 |---|---|---|---|
-| `fincloud_http_requests_total` | Counter | `method`, `route`, `status` | Jumlah request HTTP |
-| `fincloud_http_request_duration_seconds` | Histogram | `method`, `route`, `status` | Latensi request (bucket 5ms–10s) |
-| `fincloud_transactions_created_total` | Counter | `type` | Transaksi dibuat per tipe |
-| `fincloud_receipt_uploads_total` | Counter | `result` | Hasil upload struk |
-| `fincloud_receipt_upload_bytes_total` | Counter | — | Total byte struk terunggah |
-| `fincloud_auth_attempts_total` | Counter | `result` | Login: `success`, `invalid_credentials`, `invalid_request`, `error` |
-| `fincloud_db_up` | Gauge | — | 1/0 konektivitas MariaDB |
-| `fincloud_storage_up` | Gauge | — | 1/0 konektivitas MinIO |
-| `fincloud_*` default metrics | Gauge/Counter | — | CPU, memori, event loop, GC, dll. |
+| `cloud9_http_requests_total` | Counter | `method`, `route`, `status` | Jumlah request HTTP |
+| `cloud9_http_request_duration_seconds` | Histogram | `method`, `route`, `status` | Latensi request (bucket 5ms–10s) |
+| `cloud9_transactions_created_total` | Counter | `type` | Transaksi dibuat per tipe |
+| `cloud9_receipt_uploads_total` | Counter | `result` | Hasil upload struk |
+| `cloud9_receipt_upload_bytes_total` | Counter | — | Total byte struk terunggah |
+| `cloud9_auth_attempts_total` | Counter | `result` | Login: `success`, `invalid_credentials`, `invalid_request`, `error` |
+| `cloud9_db_up` | Gauge | — | 1/0 konektivitas MariaDB |
+| `cloud9_storage_up` | Gauge | — | 1/0 konektivitas MinIO |
+| `cloud9_*` default metrics | Gauge/Counter | — | CPU, memori, event loop, GC, dll. |
 
 Label `route` memakai pola rute Express (mis. `/api/transactions/:id`) agar cardinality tetap rendah.
 
@@ -703,11 +703,11 @@ Label `route` memakai pola rute Express (mis. `/api/transactions/:id`) agar card
 | Job | Target | Path | Interval |
 |---|---|---|---|
 | `prometheus` | `localhost:9090` | default | 15s |
-| `fincloud-backend` | `backend:5000` | `/metrics` | 15s |
+| `cloud9-backend` | `backend:5000` | `/metrics` | 15s |
 | `node-exporter` | `node-exporter:9100` | default | 15s |
 | `cadvisor` | `cadvisor:8080` | default | 15s |
 
-- `scrape_timeout` 10s, `evaluation_interval` 15s, external label `stack=fincloud`.
+- `scrape_timeout` 10s, `evaluation_interval` 15s, external label `stack=cloud9`.
 - Retensi TSDB Prometheus: **15 hari**.
 - cAdvisor di-relabel agar label `service` menampilkan nama service yang mudah dibaca.
 
@@ -731,12 +731,12 @@ flowchart LR
 
 | Dashboard | UID | Panel | Fokus |
 |---|---|---:|---|
-| FinCloud Overview | `fincloud-overview` | 22 | Kesehatan layanan, trafik, error rate, latensi, ringkasan bisnis |
-| FinCloud Infrastructure & Containers | `fincloud-infra` | 19 | CPU/memori/disk host, metrik container, konektivitas DB/storage |
-| FinCloud Logs & Audit Trail | `fincloud-logs` | 3 | Log container dan audit trail |
+| Cloud9 Overview | `cloud9-overview` | 22 | Kesehatan layanan, trafik, error rate, latensi, ringkasan bisnis |
+| Cloud9 Infrastructure & Containers | `cloud9-infra` | 19 | CPU/memori/disk host, metrik container, konektivitas DB/storage |
+| Cloud9 Logs & Audit Trail | `cloud9-logs` | 3 | Log container dan audit trail |
 
 - Datasource: Prometheus (`uid: prometheus`, default) dan Loki (`uid: loki`).
-- Provisioning otomatis dari `infra/grafana/provisioning`, folder `FinCloud`, refresh 30 detik.
+- Provisioning otomatis dari `infra/grafana/provisioning`, folder `Cloud9`, refresh 30 detik.
 
 ### 6.5 Alert Rules
 
@@ -744,19 +744,19 @@ Prometheus mengevaluasi **13 alert**:
 
 | # | Alert | Kondisi inti | Severity | For |
 |---:|---|---|---|---|
-| 1 | `FinCloudBackendDown` | `up{job="fincloud-backend"} == 0` | critical | 1m |
-| 2 | `FinCloudHighErrorRate` | rasio 5xx > 5% (5m) | warning | 5m |
-| 3 | `FinCloudHighLatencyP95` | p95 latensi > 1s | warning | 5m |
-| 4 | `FinCloudDatabaseDown` | `fincloud_db_up == 0` | critical | 2m |
-| 5 | `FinCloudStorageDown` | `fincloud_storage_up == 0` | critical | 2m |
-| 6 | `FinCloudHostHighCPU` | CPU host > 85% | warning | 10m |
-| 7 | `FinCloudHostHighMemory` | memori host > 90% | warning | 10m |
-| 8 | `FinCloudHostDiskLow` | disk tersisa < 10% | warning | 10m |
-| 9 | `FinCloudNodeExporterDown` | `up{job="node-exporter"} == 0` | warning | 2m |
-| 10 | `FinCloudCadvisorDown` | `up{job="cadvisor"} == 0` | warning | 2m |
-| 11 | `FinCloudBackupStale` | backup sukses terakhir > 26 jam | warning | 0s |
-| 12 | `FinCloudBackupFailed` | attempt terakhir gagal | critical | 0s |
-| 13 | `FinCloudBackupMetricsMissing` | metrik backup tidak ada | warning | 0s |
+| 1 | `Cloud9BackendDown` | `up{job="cloud9-backend"} == 0` | critical | 1m |
+| 2 | `Cloud9HighErrorRate` | rasio 5xx > 5% (5m) | warning | 5m |
+| 3 | `Cloud9HighLatencyP95` | p95 latensi > 1s | warning | 5m |
+| 4 | `Cloud9DatabaseDown` | `cloud9_db_up == 0` | critical | 2m |
+| 5 | `Cloud9StorageDown` | `cloud9_storage_up == 0` | critical | 2m |
+| 6 | `Cloud9HostHighCPU` | CPU host > 85% | warning | 10m |
+| 7 | `Cloud9HostHighMemory` | memori host > 90% | warning | 10m |
+| 8 | `Cloud9HostDiskLow` | disk tersisa < 10% | warning | 10m |
+| 9 | `Cloud9NodeExporterDown` | `up{job="node-exporter"} == 0` | warning | 2m |
+| 10 | `Cloud9CadvisorDown` | `up{job="cadvisor"} == 0` | warning | 2m |
+| 11 | `Cloud9BackupStale` | backup sukses terakhir > 26 jam | warning | 0s |
+| 12 | `Cloud9BackupFailed` | attempt terakhir gagal | critical | 0s |
+| 13 | `Cloud9BackupMetricsMissing` | metrik backup tidak ada | warning | 0s |
 
 > Stack ini belum menyertakan **Alertmanager**, sehingga alert terekam dan terlihat di Prometheus/Grafana tetapi belum dikirim ke email/Slack/Telegram. Lihat bagian [Batasan & Rekomendasi](#10-batasan--rekomendasi-produksi).
 
@@ -819,7 +819,7 @@ flowchart TB
     DB --> ART["backups/YYYYMMDD-HHMMSS/"]
     MO --> ART
     ART --> MAN["manifest.json<br/>+ SHA256SUMS.txt"]
-    MAN --> MET["Tulis fincloud_backup.prom"]
+    MAN --> MET["Tulis cloud9_backup.prom"]
     MET --> NE["node-exporter<br/>textfile collector"]
     NE --> PROM["Prometheus"]
     PROM --> AL["Alert backup"]
@@ -837,7 +837,7 @@ flowchart TB
 
 | Operasi | Perilaku |
 |---|---|
-| Verifikasi (`-VerifyOnly`) | Restore ke database scratch `fincloud_restore_test`, bandingkan row count dengan manifest, lalu hapus scratch |
+| Verifikasi (`-VerifyOnly`) | Restore ke database scratch `cloud9_restore_test`, bandingkan row count dengan manifest, lalu hapus scratch |
 | Restore database + storage | Restore penuh dari folder backup |
 | Restore database saja | `-DatabaseOnly` |
 | Pengaman restore | Snapshot pra-restore otomatis + rollback bila gagal |
@@ -858,12 +858,12 @@ flowchart TB
 
 ### 7.5 Metrik & Alert Backup
 
-Script menulis metrik Prometheus ke `infra/node-exporter/textfile/fincloud_backup.prom`:
+Script menulis metrik Prometheus ke `infra/node-exporter/textfile/cloud9_backup.prom`:
 
-- `fincloud_backup_last_success_timestamp_seconds`
-- `fincloud_backup_last_attempt_success` (1/0)
+- `cloud9_backup_last_success_timestamp_seconds`
+- `cloud9_backup_last_attempt_success` (1/0)
 
-Alert terkait: `FinCloudBackupStale`, `FinCloudBackupFailed`, `FinCloudBackupMetricsMissing`.
+Alert terkait: `Cloud9BackupStale`, `Cloud9BackupFailed`, `Cloud9BackupMetricsMissing`.
 
 ---
 
@@ -973,8 +973,8 @@ docker compose down
 
 | Role | Email | Password |
 |---|---|---|
-| USER | `user@fincloud.local` | `password123` |
-| ADMIN | `admin@fincloud.local` | `password123` |
+| USER | `user@cloud9.local` | `password123` |
+| ADMIN | `admin@cloud9.local` | `password123` |
 
 Halaman login juga menyediakan tombol **Demo Quick Login** yang memanggil API login dengan akun seed di atas.
 
@@ -1087,7 +1087,7 @@ Frontend otomatis mengarah ke `http://<host>:5000/api` saat dijalankan di port 3
 |---|---|
 | Orkestrasi container | `docker-compose.yml` |
 | Skema & seed DB | `database/schema.sql`, `database/seed.sql` |
-| Edge routing & TLS | `infra/nginx/nginx.conf`, `infra/nginx/fincloud-locations.conf` |
+| Edge routing & TLS | `infra/nginx/nginx.conf`, `infra/nginx/cloud9-locations.conf` |
 | Prometheus | `infra/prometheus/prometheus.yml`, `infra/prometheus/alert.rules.yml` |
 | Loki & Promtail | `infra/loki/loki-config.yml`, `infra/loki/promtail-config.yml` |
 | Grafana provisioning | `infra/grafana/provisioning/**`, `infra/grafana/dashboards/*.json` |

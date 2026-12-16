@@ -1,8 +1,20 @@
-# FinCloud - Frontend Web Application
+# Cloud9 - Frontend Web Application
 
-Aplikasi antarmuka pengguna (UI) modern berbasis web untuk **FinCloud (Cloud-Based Financial Management & Monitoring Platform)**.
+Aplikasi antarmuka pengguna (UI) modern berbasis web untuk **Cloud9 (Cloud-Based Financial Management & Monitoring Platform)**.
 
 Dibangun dengan HTML5 murni, Vanilla CSS modern (Glassmorphism, Dark/Light Mode, Vibrant Fintech Tokens), dan JavaScript modular ES6 tanpa dependensi pihak ketiga yang berat.
+
+## 🎨 Aset Brand
+
+| Berkas | Kegunaan |
+|---|---|
+| `assets/cloud9-icon.png` | Ikon crop 512×512 untuk logo sidebar dan halaman login/register |
+| `assets/favicon.png` | Favicon 64×64 (tab browser) |
+| `assets/cloud9-logo.jpeg` | Logo penuh asli, disimpan untuk dokumentasi dan materi presentasi |
+
+Ikon dipakai apa adanya di dalam kotak ber-rounded (`.brand-icon`, `.auth-brand-logo`)
+dengan `object-fit: cover`, sehingga tulisan "CLOUD9" pada logo penuh tidak ikut
+masuk ke ikon kecil.
 
 ---
 
@@ -13,8 +25,8 @@ Dibangun dengan HTML5 murni, Vanilla CSS modern (Glassmorphism, Dark/Light Mode,
 - Tab switcher dinamis antara **Masuk (Login)** dan **Daftar Akun (Register)**.
 - Validasi form interaktif (nama, email, password strength, match confirm password).
 - **1-Klik Demo Quick Login** untuk pengujian langsung:
-  - Masuk sebagai **USER** (Feeandri)
-  - Masuk sebagai **ADMIN** (Administrator FinCloud)
+  - Masuk sebagai **USER** (Andi Cloud9)
+  - Masuk sebagai **ADMIN** (Administrator Cloud9)
 
 ### 2. Dashboard Finansial (`#/dashboard`)
 - **Metric KPI Cards**: Total Saldo Bersih, Pemasukan, Pengeluaran, dan Rasio Tabungan.
@@ -85,7 +97,7 @@ origin halaman), sehingga bucket tetap privat dan MinIO tidak perlu diekspos.
 - Docker/Nginx: otomatis memakai `/api` (same-origin).
 - Override manual sebelum `app.js` dimuat:
   ```html
-  <script>window.FINCLOUD_API_BASE = 'https://api.example.com/api';</script>
+  <script>window.CLOUD9_API_BASE = 'https://api.example.com/api';</script>
   ```
 
 ### Testing

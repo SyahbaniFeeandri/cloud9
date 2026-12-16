@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Mendaftarkan backup FinCloud harian ke Windows Task Scheduler.
+    Mendaftarkan backup Cloud9 harian ke Windows Task Scheduler.
 
 .DESCRIPTION
     Membuat scheduled task yang menjalankan scripts/backup.ps1 setiap hari.
@@ -26,7 +26,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$TaskName = 'FinCloud-Backup',
+    [string]$TaskName = 'Cloud9-Backup',
     [string]$Time = '02:00',
     [int]$RetentionDays = 7,
     [string]$OutputRoot,
@@ -86,7 +86,7 @@ try {
         -Action $action `
         -Trigger $trigger `
         -Settings $settings `
-        -Description 'FinCloud daily backup (MariaDB + MinIO receipts)' `
+        -Description 'Cloud9 daily backup (MariaDB + MinIO receipts)' `
         -Force | Out-Null
 
     Write-Host "Task '$TaskName' terdaftar. Jadwal: setiap hari $Time." -ForegroundColor Green

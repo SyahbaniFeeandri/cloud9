@@ -180,7 +180,7 @@
         {
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "editorMode": "code",
-          "expr": "sum(up{job=~\"fincloud-backend|node-exporter|cadvisor|prometheus\"})",
+          "expr": "sum(up{job=~\"cloud9-backend|node-exporter|cadvisor|prometheus\"})",
           "legendFormat": "UP targets",
           "range": true,
           "refId": "A"
@@ -310,7 +310,7 @@
       "gridPos": { "h": 1, "w": 24, "x": 0, "y": 23 },
       "id": 102,
       "panels": [],
-      "title": "Filesystem, Network & FinCloud Health",
+      "title": "Filesystem, Network & Cloud9 Health",
       "type": "row"
     },
     {
@@ -405,7 +405,7 @@
         {
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "editorMode": "code",
-          "expr": "fincloud_db_up",
+          "expr": "cloud9_db_up",
           "legendFormat": "MariaDB",
           "range": true,
           "refId": "A"
@@ -440,7 +440,7 @@
         {
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "editorMode": "code",
-          "expr": "fincloud_storage_up",
+          "expr": "cloud9_storage_up",
           "legendFormat": "MinIO",
           "range": true,
           "refId": "A"
@@ -475,7 +475,7 @@
         {
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "editorMode": "code",
-          "expr": "up{job=\"fincloud-backend\"}",
+          "expr": "up{job=\"cloud9-backend\"}",
           "legendFormat": "Backend",
           "range": true,
           "refId": "A"
@@ -592,13 +592,13 @@
   ],
   "refresh": "30s",
   "schemaVersion": 39,
-  "tags": ["fincloud", "infrastructure", "containers"],
+  "tags": ["cloud9", "infrastructure", "containers"],
   "templating": { "list": [] },
   "time": { "from": "now-6h", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "FinCloud Infrastructure & Containers",
-  "uid": "fincloud-infra",
+  "title": "Cloud9 Infrastructure & Containers",
+  "uid": "cloud9-infra",
   "version": 1,
   "weekStart": ""
 }

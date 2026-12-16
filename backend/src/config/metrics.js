@@ -9,18 +9,18 @@ export const registry = new client.Registry();
 
 client.collectDefaultMetrics({
   register: registry,
-  prefix: 'fincloud_'
+  prefix: 'cloud9_'
 });
 
 export const httpRequestsTotal = new client.Counter({
-  name: 'fincloud_http_requests_total',
-  help: 'Total HTTP requests handled by the FinCloud API',
+  name: 'cloud9_http_requests_total',
+  help: 'Total HTTP requests handled by the Cloud9 API',
   labelNames: ['method', 'route', 'status'],
   registers: [registry]
 });
 
 export const httpRequestDuration = new client.Histogram({
-  name: 'fincloud_http_request_duration_seconds',
+  name: 'cloud9_http_request_duration_seconds',
   help: 'HTTP request duration in seconds',
   labelNames: ['method', 'route', 'status'],
   buckets: [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10],
@@ -28,40 +28,40 @@ export const httpRequestDuration = new client.Histogram({
 });
 
 export const transactionsCreatedTotal = new client.Counter({
-  name: 'fincloud_transactions_created_total',
+  name: 'cloud9_transactions_created_total',
   help: 'Total transactions created through the API',
   labelNames: ['type'],
   registers: [registry]
 });
 
 export const receiptUploadsTotal = new client.Counter({
-  name: 'fincloud_receipt_uploads_total',
+  name: 'cloud9_receipt_uploads_total',
   help: 'Receipt upload attempts handled by the API',
   labelNames: ['result'],
   registers: [registry]
 });
 
 export const receiptUploadBytesTotal = new client.Counter({
-  name: 'fincloud_receipt_upload_bytes_total',
+  name: 'cloud9_receipt_upload_bytes_total',
   help: 'Total bytes uploaded for receipt files',
   registers: [registry]
 });
 
 export const authAttemptsTotal = new client.Counter({
-  name: 'fincloud_auth_attempts_total',
+  name: 'cloud9_auth_attempts_total',
   help: 'Authentication attempts by result',
   labelNames: ['result'],
   registers: [registry]
 });
 
 export const dbUp = new client.Gauge({
-  name: 'fincloud_db_up',
+  name: 'cloud9_db_up',
   help: 'MariaDB connectivity status (1 = up, 0 = down)',
   registers: [registry]
 });
 
 export const storageUp = new client.Gauge({
-  name: 'fincloud_storage_up',
+  name: 'cloud9_storage_up',
   help: 'MinIO object storage connectivity status (1 = up, 0 = down)',
   registers: [registry]
 });

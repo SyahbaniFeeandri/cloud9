@@ -1,4 +1,4 @@
-# Notulen Minggu 2 FinCloud
+# Notulen Minggu 2 Cloud9
 
 **Tanggal**: [tanggal]
 **Peserta**: 9 anggota

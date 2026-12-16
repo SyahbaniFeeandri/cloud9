@@ -1,5 +1,5 @@
 # =============================================================================
-# FinCloud — single-node Loki configuration
+# Cloud9 — single-node Loki configuration
 # =============================================================================
 # Filesystem-backed, 7-day retention. Suitable for the mini-project stack;
 # replace the storage block with object storage (S3/MinIO) for production.

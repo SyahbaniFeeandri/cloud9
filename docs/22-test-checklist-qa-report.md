@@ -1,6 +1,6 @@
-# Test Checklist & QA Report — FinCloud (Minggu 7)
+# Test Checklist & QA Report — Cloud9 (Minggu 7)
 
-> **Proyek**: FinCloud — Cloud-Based Financial Management & Monitoring Platform
+> **Proyek**: Cloud9 — Cloud-Based Financial Management & Monitoring Platform
 > **Tim**: Cloud9
 > **Fokus Minggu 7**: Testing & Backup
 > **Disusun oleh**: Yasmin Akmaliyah — QA, Integration & Documentation Engineer
@@ -13,7 +13,7 @@
 
 ## 1. Ringkasan Eksekutif
 
-Pengujian Minggu 7 memverifikasi tiga lapisan utama FinCloud:
+Pengujian Minggu 7 memverifikasi tiga lapisan utama Cloud9:
 
 1. **Logika finansial** (surplus/defisit, rasio tabungan, rata-rata pengeluaran harian, arus kas bulanan).
 2. **Validasi & CRUD transaksi** (create, read, update, delete, paginasi, normalisasi input).
@@ -70,7 +70,7 @@ Seluruh pengujian dijalankan terhadap stack Docker Compose yang aktif (MariaDB, 
 | Frontend | Nginx Alpine, port `8080` |
 | Monitoring | Prometheus `:9090`, Grafana `:3001` |
 | Base URL E2E | `http://localhost:8080/api` (via Nginx) |
-| Akun uji | `user@fincloud.local` / `admin@fincloud.local` (password `password123`) |
+| Akun uji | `user@cloud9.local` / `admin@cloud9.local` (password `password123`) |
 
 ### Status container saat pengujian
 
@@ -264,7 +264,7 @@ Setelah rebuild image `backend` dan `frontend`:
 | Pemeriksaan | Hasil | Status |
 |---|---|:--:|
 | `GET http://localhost:5000/metrics` | `200` | ✅ |
-| Prometheus target `fincloud-backend` | `up` | ✅ |
+| Prometheus target `cloud9-backend` | `up` | ✅ |
 | Prometheus target `prometheus` | `up` | ✅ |
 | Prometheus target `node-exporter` | `up` | ✅ |
 | Prometheus target `cadvisor` | `up` | ✅ |
@@ -272,9 +272,9 @@ Setelah rebuild image `backend` dan `frontend`:
 | Loki siap menerima log (`/ready`) | `ready` | ✅ |
 | Promtail mengirim log container | label `service` terisi | ✅ |
 | Grafana health | `ok` | ✅ |
-| Dashboard `FinCloud Overview` | `22` panel | ✅ |
-| Dashboard `FinCloud Infrastructure & Containers` | `19` panel | ✅ |
-| Dashboard `FinCloud Logs & Audit Trail` | `3` panel | ✅ |
+| Dashboard `Cloud9 Overview` | `22` panel | ✅ |
+| Dashboard `Cloud9 Infrastructure & Containers` | `19` panel | ✅ |
+| Dashboard `Cloud9 Logs & Audit Trail` | `3` panel | ✅ |
 
 Ini memastikan perubahan kode item D tidak merusak observability yang sudah ada,
 dan melengkapi monitoring host/container serta log terpusat dari Minggu 6.
@@ -307,7 +307,7 @@ Tidak ditemukan bug blocking pada lingkup item D. Catatan yang perlu diketahui:
 
 | ID | Deskripsi | Tingkat | Dampak | Rencana |
 |---|---|---|---|---|
-| KI-01 | ~~Loki belum dijalankan~~ — **Selesai Minggu 6**: Loki + Promtail aktif, dashboard `FinCloud Logs & Audit Trail` tersedia | Info | Log terpusat sudah tersedia | ✅ Resolved |
+| KI-01 | ~~Loki belum dijalankan~~ — **Selesai Minggu 6**: Loki + Promtail aktif, dashboard `Cloud9 Logs & Audit Trail` tersedia | Info | Log terpusat sudah tersedia | ✅ Resolved |
 | KI-02 | ~~Backup & Restore belum diuji~~ — **Selesai Minggu 7**: drill backup/restore lulus, restore 20,4 detik | Info | Backup terbukti dapat dipulihkan | ✅ Resolved |
 | KI-03 | E2E membutuhkan stack Docker aktif | Info | Tidak bisa jalan di CI tanpa service | Dokumentasikan di `tests/e2e/README.md` |
 | KI-04 | E2E membuat lalu menghapus data nyata | Rendah | Jika proses crash di tengah, data uji bisa tertinggal | Gunakan `RUN_ID` unik; cleanup best-effort |
@@ -331,7 +331,7 @@ Tidak ditemukan bug blocking pada lingkup item D. Catatan yang perlu diketahui:
 
 Berdasarkan **118 pemeriksaan otomatis** (26 backend + 14 frontend + 78 E2E) yang seluruhnya lulus, serta smoke test monitoring (host, container, dan log terpusat) yang sehat, maka:
 
-- Logika finansial FinCloud **terverifikasi** untuk kondisi surplus, defisit, data kosong, dan periode berbeda.
+- Logika finansial Cloud9 **terverifikasi** untuk kondisi surplus, defisit, data kosong, dan periode berbeda.
 - Validasi & CRUD transaksi **berfungsi** dan tahan terhadap input tidak valid.
 - Alur demo end-to-end `Login → Input Transaksi → Upload Struk → Cek Dashboard → Laporan → Hapus` **berjalan penuh**.
 - Isolasi data antar-user dan RBAC **terbukti**.
@@ -366,7 +366,7 @@ cd ..
 node tests/e2e/transactions.e2e.mjs
 
 # Opsional: arahkan ke backend langsung
-$env:FINCLOUD_BASE_URL = "http://localhost:5000/api"
+$env:CLOUD9_BASE_URL = "http://localhost:5000/api"
 node tests/e2e/transactions.e2e.mjs
 ```
 

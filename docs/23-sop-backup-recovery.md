@@ -1,6 +1,6 @@
-# SOP Backup & Disaster Recovery — FinCloud
+# SOP Backup & Disaster Recovery — Cloud9
 
-> **Proyek**: FinCloud — Cloud-Based Financial Management & Monitoring Platform
+> **Proyek**: Cloud9 — Cloud-Based Financial Management & Monitoring Platform
 > **Tim**: Cloud9
 > **Pemilik proses**: Database & Infrastructure Engineer
 > **Versi**: 1.1
@@ -69,7 +69,7 @@ lain dan dicatat waktunya.
 ## 5. Prasyarat
 
 1. Docker Desktop / Docker Engine aktif.
-2. Container `fincloud-mariadb` dan `fincloud-minio` berjalan:
+2. Container `cloud9-mariadb` dan `cloud9-minio` berjalan:
    ```powershell
    docker compose up -d mariadb minio
    docker compose ps
@@ -133,7 +133,7 @@ tetapi backup terbaru selalu dipertahankan. Retensi offsite diatur terpisah.
 .\scripts\backup.ps1
 
 # Lokasi & retensi khusus
-.\scripts\backup.ps1 -OutputRoot D:\backups\fincloud -RetentionDays 14
+.\scripts\backup.ps1 -OutputRoot D:\backups\cloud9 -RetentionDays 14
 
 # Hanya database
 .\scripts\backup.ps1 -SkipStorage
@@ -146,7 +146,7 @@ tetapi backup terbaru selalu dipertahankan. Retensi offsite diatur terpisah.
 
 ```bash
 ./scripts/backup.sh
-./scripts/backup.sh --output /var/backups/fincloud --retention-days 14
+./scripts/backup.sh --output /var/backups/cloud9 --retention-days 14
 ./scripts/backup.sh --skip-storage --dry-run
 ```
 
@@ -162,10 +162,10 @@ tetapi backup terbaru selalu dipertahankan. Retensi offsite diatur terpisah.
 .\scripts\install-backup-task.ps1 -Unregister
 ```
 
-**Linux cron** (contoh `/etc/cron.d/fincloud-backup`):
+**Linux cron** (contoh `/etc/cron.d/cloud9-backup`):
 
 ```cron
-0 2 * * * root cd /opt/fincloud && BACKUP_DIR=/var/backups/fincloud ./scripts/backup.sh >> /var/log/fincloud-backup.log 2>&1
+0 2 * * * root cd /opt/cloud9 && BACKUP_DIR=/var/backups/cloud9 ./scripts/backup.sh >> /var/log/cloud9-backup.log 2>&1
 ```
 
 ### 8.4 Yang dilakukan script
@@ -213,7 +213,7 @@ otomatis saat restore.
 Prosedur ini:
 
 1. Memverifikasi checksum.
-2. Membuat database scratch `fincloud_restore_test`.
+2. Membuat database scratch `cloud9_restore_test`.
 3. Mengimpor dump ke database scratch.
 4. Membandingkan row count dengan `manifest.json`.
 5. Menghapus database scratch.
@@ -274,7 +274,7 @@ Database produksi tidak disentuh. Hasil akhir harus `VERIFY OK`.
 
 #### Skenario B — Database korup / tidak bisa start
 
-1. Cek log: `docker logs fincloud-mariadb --tail 100`.
+1. Cek log: `docker logs cloud9-mariadb --tail 100`.
 2. Jika container tidak sehat, jalankan ulang: `docker compose up -d --force-recreate mariadb`.
 3. Restore database: `restore.ps1 -Latest -DatabaseOnly -Force`.
 4. Jika masih gagal, lakukan **total disaster** (Skenario D).
@@ -309,7 +309,7 @@ Database produksi tidak disentuh. Hasil akhir harus `VERIFY OK`.
 Gunakan `-VerifyOnly` dengan `-TargetDatabase`:
 
 ```powershell
-.\scripts\restore.ps1 -BackupPath .\backups\20261107-020000 -VerifyOnly -TargetDatabase fincloud_restore_uji
+.\scripts\restore.ps1 -BackupPath .\backups\20261107-020000 -VerifyOnly -TargetDatabase cloud9_restore_uji
 ```
 
 ---
@@ -321,13 +321,13 @@ Wajib dijalankan dan dicatat:
 - [ ] `docker compose ps` — semua service `Up`.
 - [ ] `GET http://localhost:5000/api/health` → `200`, database & storage `connected`.
 - [ ] Row count `users`, `transactions`, `categories`, `receipts`, `audit_logs` cocok dengan manifest.
-- [ ] Login `user@fincloud.local` dan `admin@fincloud.local` berhasil.
+- [ ] Login `user@cloud9.local` dan `admin@cloud9.local` berhasil.
 - [ ] Dashboard menampilkan transaksi terbaru.
 - [ ] Daftar transaksi dapat difilter dan dipaginasi.
 - [ ] Buka struk → presigned URL `200`; akses anonymous `403`.
 - [ ] Laporan kategori & bulanan tampil.
 - [ ] Upload struk baru berhasil.
-- [ ] Prometheus target `fincloud-backend=up`; Grafana `ok`.
+- [ ] Prometheus target `cloud9-backend=up`; Grafana `ok`.
 
 Jika salah satu gagal, jangan nyatakan restore selesai — lanjutkan ke rollback.
 
@@ -425,11 +425,11 @@ Tindak lanjut      :
 | Gejala | Penyebab umum | Solusi |
 |---|---|---|
 | `Docker daemon tidak berjalan` | Docker Desktop belum start | Jalankan Docker Desktop, tunggu sampai `docker info` sukses |
-| `Container 'fincloud-mariadb' tidak berjalan` | Stack belum up | `docker compose up -d mariadb minio` |
+| `Container 'cloud9-mariadb' tidak berjalan` | Stack belum up | `docker compose up -d mariadb minio` |
 | `mariadb-dump: not found` | MariaDB 11 memakai nama baru | Script otomatis mendeteksi `mariadb-dump`; jangan hardcode `mysqldump` |
 | Checksum tidak cocok | File backup korup / transfer tidak selesai | Jangan restore; buat backup baru, gunakan salinan offsite |
 | Row count pasca-restore tidak cocok | Dump tidak lengkap / target salah | Periksa manifest, ulangi restore, rollback bila perlu |
-| Backend tidak sehat setelah restore | Proses start belum selesai / env salah | `docker logs fincloud-backend --tail 100`, tunggu 60 detik |
+| Backend tidak sehat setelah restore | Proses start belum selesai / env salah | `docker logs cloud9-backend --tail 100`, tunggu 60 detik |
 | Task Scheduler gagal saat user logout | Task berjalan sebagai user interaktif | Gunakan service account atau cron di server Linux |
 | Disk penuh saat backup | Retensi terlalu panjang | Perkecil `-RetentionDays`, pindahkan output ke disk lain |
 | Restore ditolak | Belum memakai `-Force` | Tambahkan `-Force` setelah yakin |
@@ -456,8 +456,8 @@ docker compose ps
 $b = Get-Content .\backups\last-backup.txt; Get-Content "$b\manifest.json"
 
 # Log MariaDB / backend
-docker logs fincloud-mariadb --tail 100
-docker logs fincloud-backend --tail 100
+docker logs cloud9-mariadb --tail 100
+docker logs cloud9-backend --tail 100
 
 # Health check
 Invoke-RestMethod http://localhost:5000/api/health

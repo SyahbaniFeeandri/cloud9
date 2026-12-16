@@ -1,6 +1,6 @@
-# Laporan DR Drill — Backup & Restore FinCloud
+# Laporan DR Drill — Backup & Restore Cloud9
 
-> **Proyek**: FinCloud — Cloud-Based Financial Management & Monitoring Platform
+> **Proyek**: Cloud9 — Cloud-Based Financial Management & Monitoring Platform
 > **Tim**: Cloud9
 > **Fokus**: Minggu 7 — Testing & Backup
 > **Tanggal drill**: 17 November 2026, 15.29–15.31 WIB
@@ -11,7 +11,7 @@
 
 ## 1. Tujuan
 
-Membuktikan bahwa backup harian FinCloud **benar-benar dapat dipulihkan**
+Membuktikan bahwa backup harian Cloud9 **benar-benar dapat dipulihkan**
 (bukan sekadar terbentuk), mengukur durasi backup/restore terhadap target RTO,
 dan menjalankan checklist DR drill pada
 [`docs/23-sop-backup-recovery.md`](23-sop-backup-recovery.md) bagian 15.
@@ -161,7 +161,7 @@ Urutan restore sesuai SOP: checksum → snapshot pra-restore → stop backend
 
 ## 8. Kesimpulan
 
-Backup dan restore FinCloud **terbukti berfungsi end-to-end**: backup terbentuk
+Backup dan restore Cloud9 **terbukti berfungsi end-to-end**: backup terbentuk
 dengan checksum valid, verifikasi non-destruktif lulus, data yang dihapus dapat
 dipulihkan bersama struknya, dan seluruh pemeriksaan pasca-restore serta E2E
 lulus. RTO aktual **20,4 detik**, jauh di bawah target 1 jam.

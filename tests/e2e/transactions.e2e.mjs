@@ -1,5 +1,5 @@
 /**
- * FinCloud end-to-end test.
+ * Cloud9 end-to-end test.
  *
  * Covers the complete transaction flow:
  *   Login -> Input Transaksi -> Upload Struk -> Dashboard -> Laporan -> Hapus.
@@ -9,10 +9,10 @@
  *
  * Usage:
  *   node tests/e2e/transactions.e2e.mjs
- *   FINCLOUD_BASE_URL=http://localhost:5000/api node tests/e2e/transactions.e2e.mjs
+ *   CLOUD9_BASE_URL=http://localhost:5000/api node tests/e2e/transactions.e2e.mjs
  */
 
-const BASE = (process.env.FINCLOUD_BASE_URL || 'http://localhost:8080/api').replace(/\/+$/, '');
+const BASE = (process.env.CLOUD9_BASE_URL || 'http://localhost:8080/api').replace(/\/+$/, '');
 const RUN_ID = `E2E-${Date.now()}`;
 
 let failures = 0;
@@ -102,7 +102,7 @@ async function cleanup() {
 }
 
 (async () => {
-  console.log(`FinCloud E2E against ${BASE}`);
+  console.log(`Cloud9 E2E against ${BASE}`);
   console.log(`Run id: ${RUN_ID}\n`);
 
   // 1. Health
@@ -112,20 +112,20 @@ async function cleanup() {
   check('health storage connected', health.body?.storage?.connected === true);
 
   // 2. Authentication
-  const userLogin = await login('user@fincloud.local', 'password123');
+  const userLogin = await login('user@cloud9.local', 'password123');
   check('login user 200', userLogin.res.status === 200, String(userLogin.res.status));
   check('login returns token', typeof userLogin.body?.token === 'string' && userLogin.body.token.length > 20);
   check('login role USER', userLogin.body?.user?.role === 'USER', userLogin.body?.user?.role);
   const userToken = userLogin.body?.token;
   if (!userToken) throw new Error('Cannot continue without a user token');
 
-  const adminLogin = await login('admin@fincloud.local', 'password123');
+  const adminLogin = await login('admin@cloud9.local', 'password123');
   check('login admin 200', adminLogin.res.status === 200, String(adminLogin.res.status));
   check('login admin role ADMIN', adminLogin.body?.user?.role === 'ADMIN', adminLogin.body?.user?.role);
   const adminToken = adminLogin.body?.token;
   if (!adminToken) throw new Error('Cannot continue without an admin token');
 
-  const badLogin = await login('user@fincloud.local', 'wrong-password');
+  const badLogin = await login('user@cloud9.local', 'wrong-password');
   check('invalid login 401', badLogin.res.status === 401, String(badLogin.res.status));
 
   const noToken = await json('/transactions');
@@ -353,10 +353,10 @@ async function cleanup() {
   const updatedProfile = await json('/auth/profile', {
     method: 'PUT',
     headers: jsonAuth(userToken),
-    body: JSON.stringify({ name: 'FinCloud QA', email: originalEmail })
+    body: JSON.stringify({ name: 'Cloud9 QA', email: originalEmail })
   });
   check('update profile 200', updatedProfile.res.status === 200, String(updatedProfile.res.status));
-  check('profile name changed', updatedProfile.body?.user?.name === 'FinCloud QA', updatedProfile.body?.user?.name);
+  check('profile name changed', updatedProfile.body?.user?.name === 'Cloud9 QA', updatedProfile.body?.user?.name);
 
   await json('/auth/profile', {
     method: 'PUT',

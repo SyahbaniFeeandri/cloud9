@@ -17,8 +17,8 @@ test('Security - Password hashing and verification', async () => {
 });
 
 test('Security - JWT token creation and verification', () => {
-  const secret = 'fincloud_test_secret';
-  const payload = { id: 1, email: 'user@fincloud.local', role: 'USER' };
+  const secret = 'cloud9_test_secret';
+  const payload = { id: 1, email: 'user@cloud9.local', role: 'USER' };
 
   const token = jwt.sign(payload, secret, { expiresIn: '1h' });
   assert.ok(token);

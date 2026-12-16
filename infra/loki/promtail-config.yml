@@ -1,5 +1,5 @@
 # =============================================================================
-# FinCloud — Promtail configuration
+# Cloud9 — Promtail configuration
 # =============================================================================
 # Discovers Docker containers through the read-only Docker socket and ships
 # their stdout/stderr logs to Loki. Labels make it easy to filter by Compose

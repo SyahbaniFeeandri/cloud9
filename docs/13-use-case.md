@@ -1,4 +1,4 @@
-# Use Case Diagram FinCloud
+# Use Case Diagram Cloud9
 
 **Owner:** Farelly (Frontend Lead)  
 **Status:** Draft v1 — perlu review Backend Lead & PM sebelum merge  
@@ -51,7 +51,7 @@
 
 ## 3. Use Case Diagram
 
-> Gambar diagram utama: `docs/diagrams/usecase-fincloud.png`
+> Gambar diagram utama: `docs/diagrams/usecase-cloud9.png`
 
 **Keterangan notasi:**
 - Garis solid = aktor terhubung ke use case.

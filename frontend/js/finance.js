@@ -1,5 +1,5 @@
 /**
- * FinCloud financial calculations.
+ * Cloud9 financial calculations.
  *
  * Pure functions with no DOM or network dependencies so they can be unit
  * tested with `node --test` and reused by the reports view.

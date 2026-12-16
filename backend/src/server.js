@@ -48,7 +48,7 @@ app.use(metricsMiddleware);
 // Root & Health Check
 app.get('/', (req, res) => {
   res.json({
-    app: 'FinCloud API',
+    app: 'Cloud9 API',
     version: '1.0.0',
     description: 'Financial Management Platform Backend API with MariaDB',
     endpoints: {
@@ -111,7 +111,7 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
   console.log(`=========================================`);
-  console.log(` FinCloud REST API Server running on port ${PORT}`);
+  console.log(` Cloud9 REST API Server running on port ${PORT}`);
   console.log(` Target Database: MariaDB (${process.env.DB_HOST}:${process.env.DB_PORT}/${process.env.DB_NAME})`);
   console.log(` Object Storage: MinIO (${storageConfig.internalEndpoint}/${storageConfig.bucket})`);
   console.log(` Presigned URLs: ${storageConfig.publicEndpoint} (TTL ${storageConfig.presignExpires}s)`);

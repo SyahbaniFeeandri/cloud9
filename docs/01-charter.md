@@ -1,7 +1,7 @@
-# Project Charter FinCloud
+# Project Charter Cloud9
 
 ## Informasi Umum
-- Judul: FinCloud: Cloud-Based Financial Management and Monitoring Platform
+- Judul: Cloud9: Cloud-Based Financial Management and Monitoring Platform
 - Jenis: Mini-project kelompok
 - Anggota: 9 mahasiswa
 - Durasi: 8 minggu

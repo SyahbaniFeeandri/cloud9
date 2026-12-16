@@ -1,5 +1,5 @@
 -- ============================================
--- FinCloud Database Schema (MariaDB / MySQL compatible)
+-- Cloud9 Database Schema (MariaDB / MySQL compatible)
 -- Database: fincloud_db
 -- ============================================
 

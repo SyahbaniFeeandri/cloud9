@@ -1,6 +1,6 @@
-# FinCloud End-to-End Test
+# Cloud9 End-to-End Test
 
-Script ini menguji alur transaksi lengkap terhadap stack FinCloud yang sedang
+Script ini menguji alur transaksi lengkap terhadap stack Cloud9 yang sedang
 berjalan (Docker Compose atau local dev).
 
 ## Cakupan
@@ -35,7 +35,7 @@ Default base URL: `http://localhost:8080/api` (melalui Nginx).
 Untuk menguji backend langsung:
 
 ```powershell
-$env:FINCLOUD_BASE_URL = "http://localhost:5000/api"
+$env:CLOUD9_BASE_URL = "http://localhost:5000/api"
 node tests/e2e/transactions.e2e.mjs
 ```
 

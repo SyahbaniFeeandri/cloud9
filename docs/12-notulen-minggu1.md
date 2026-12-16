@@ -1,4 +1,4 @@
-# Notulen Kickoff Minggu 1 FinCloud
+# Notulen Kickoff Minggu 1 Cloud9
 
 **Tanggal:** [tanggal]
 **Peserta:** 9 anggota

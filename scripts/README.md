@@ -1,4 +1,4 @@
-# FinCloud Backup & Recovery Scripts
+# Cloud9 Backup & Recovery Scripts
 
 Folder ini berisi otomasi backup dan restore untuk:
 
@@ -16,7 +16,7 @@ SOP lengkap: [`docs/23-sop-backup-recovery.md`](../docs/23-sop-backup-recovery.m
 ## Prasyarat
 
 - Docker Desktop / Docker Engine aktif.
-- Stack FinCloud berjalan minimal service `mariadb` dan `minio`:
+- Stack Cloud9 berjalan minimal service `mariadb` dan `minio`:
   ```powershell
   docker compose up -d mariadb minio
   ```
@@ -36,7 +36,7 @@ SOP lengkap: [`docs/23-sop-backup-recovery.md`](../docs/23-sop-backup-recovery.m
 .\scripts\backup.ps1
 
 # Simpan ke lokasi lain
-.\scripts\backup.ps1 -OutputRoot D:\backups\fincloud -RetentionDays 14
+.\scripts\backup.ps1 -OutputRoot D:\backups\cloud9 -RetentionDays 14
 
 # Hanya database
 .\scripts\backup.ps1 -SkipStorage
@@ -48,7 +48,7 @@ SOP lengkap: [`docs/23-sop-backup-recovery.md`](../docs/23-sop-backup-recovery.m
 ```bash
 # Linux/macOS
 ./scripts/backup.sh
-./scripts/backup.sh --output /var/backups/fincloud --retention-days 14
+./scripts/backup.sh --output /var/backups/cloud9 --retention-days 14
 ./scripts/backup.sh --skip-storage --dry-run
 ```
 
@@ -69,7 +69,7 @@ backups/YYYYMMDD-HHMMSS/
 
 ## Verifikasi Backup (non-destruktif)
 
-Restore dump ke database scratch `fincloud_restore_test`, bandingkan row count
+Restore dump ke database scratch `cloud9_restore_test`, bandingkan row count
 dengan manifest, lalu hapus database scratch. Database produksi tidak disentuh.
 
 ```powershell
@@ -123,7 +123,7 @@ dengan manifest, lalu hapus database scratch. Database produksi tidak disentuh.
 ### Linux cron
 
 ```cron
-0 2 * * * cd /opt/fincloud && BACKUP_DIR=/var/backups/fincloud ./scripts/backup.sh >> /var/log/fincloud-backup.log 2>&1
+0 2 * * * cd /opt/cloud9 && BACKUP_DIR=/var/backups/cloud9 ./scripts/backup.sh >> /var/log/cloud9-backup.log 2>&1
 ```
 
 ---

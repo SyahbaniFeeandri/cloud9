@@ -1,4 +1,4 @@
-# Dokumentasi Lengkap Proyek FinCloud (Cloud9)
+# Dokumentasi Lengkap Proyek Cloud9
 **Cloud-Based Financial Management & Monitoring Platform**
 
 ---
@@ -7,13 +7,13 @@
 
 ### 1.1 Gambaran Umum Proyek
 
-**FinCloud** adalah platform manajemen dan monitoring keuangan pribadi/tim berbasis arsitektur *cloud-native*. Proyek ini dirancang untuk memberikan visibilitas penuh terhadap arus kas (*cash flow*), pencatatan transaksi masuk dan keluar, pengunggahan serta pengelolaan bukti transaksi (struk/invoice), analisis laporan keuangan interaktif, dan pemantauan kesehatan infrastruktur cloud secara *real-time*.
+**Cloud9** adalah platform manajemen dan monitoring keuangan pribadi/tim berbasis arsitektur *cloud-native*. Proyek ini dirancang untuk memberikan visibilitas penuh terhadap arus kas (*cash flow*), pencatatan transaksi masuk dan keluar, pengunggahan serta pengelolaan bukti transaksi (struk/invoice), analisis laporan keuangan interaktif, dan pemantauan kesehatan infrastruktur cloud secara *real-time*.
 
 Proyek ini dikembangkan oleh tim **Cloud9** yang mencakup integrasi antara antarmuka web modern (*Single Page Application*), skema basis data relasional MariaDB, perancangan arsitektur kontainerisasi Docker, serta integrasi metrik Prometheus dan visualisasi Grafana.
 
 ### 1.2 Tim Pengembang
 
-Berikut adalah susunan tim pengembang proyek FinCloud beserta branch kerja dan tanggung jawab perannya:
+Berikut adalah susunan tim pengembang proyek Cloud9 beserta branch kerja dan tanggung jawab perannya:
 
 | No | Nama | Branch | Peran |
 |:--:|---|---|---|
@@ -85,7 +85,7 @@ cloud9-fincloudApp/
 ├── infra/                    # Konfigurasi infrastruktur
 │   ├── nginx/                # Reverse proxy HTTP :8080 + HTTPS :8443 & security headers
 │   ├── prometheus/           # prometheus.yml + alert.rules.yml (10 alert)
-│   ├── grafana/              # Provisioning datasource + 3 dashboard FinCloud
+│   ├── grafana/              # Provisioning datasource + 3 dashboard Cloud9
 │   ├── loki/                 # loki-config.yml + promtail-config.yml (log terpusat)
 │   └── node-exporter/        # Konfigurasi metrik host
 ├── scripts/                  # Otomasi backup/restore (.ps1 & .sh) + penjadwalan
@@ -107,8 +107,8 @@ cloud9-fincloudApp/
 - **Split-Screen Glassmorphism**: Tampilan visual interaktif dengan ringkasan status operasional cloud.
 - **Form Interaktif**: Validasi email, kekuatan password (*password strength indicator*), dan pencocokan konfirmasi password.
 - **Demo Quick-Login (1-Klik)**:
-  - *Login sebagai User*: Akun demo `user@fincloud.local` (Role: `USER`).
-  - *Login sebagai Admin*: Akun demo `admin@fincloud.local` (Role: `ADMIN`).
+  - *Login sebagai User*: Akun demo `user@cloud9.local` (Role: `USER`).
+  - *Login sebagai Admin*: Akun demo `admin@cloud9.local` (Role: `ADMIN`).
 - **Penyimpanan Sesi Aman**: JWT disimpan di `localStorage`, divalidasi masa berlakunya (`exp`), dan dilengkapi auto-redirect bila sesi belum terautentikasi.
 
 ### 3.2 Dashboard Finansial Dinamis (`#/dashboard`)
@@ -233,7 +233,7 @@ docker compose up -d
 - **MariaDB Database**: Port `3306` (Database: `webdb`, User: `webuser`)
 - Menghentikan kontainer: `docker compose down`
 
-> Untuk menjalankan **aplikasi FinCloud lengkap**, gunakan stack utama di root
+> Untuk menjalankan **aplikasi Cloud9 lengkap**, gunakan stack utama di root
 > repositori (`docker compose up -d --build`). Stack ini memakai database
 > `fincloud_db` (user `DB_USER` dari `.env`), bukan `webdb`, serta menyediakan
 > edge Nginx HTTP (`8080`) dan HTTPS (`8443`). Sertifikat self-signed dibuat
@@ -271,7 +271,7 @@ dibaca. Metrik disk host diambil dari `/` pada Linux biasa atau
 
 ## 7. Pengujian & Quality Assurance
 
-FinCloud memakai **Node.js built-in test runner** (`node --test`) sehingga tidak
+Cloud9 memakai **Node.js built-in test runner** (`node --test`) sehingga tidak
 ada dependency pengujian tambahan.
 
 | Suite | Perintah | Jumlah | Status |

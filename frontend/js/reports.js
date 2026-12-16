@@ -1,5 +1,5 @@
 /**
- * FinCloud Reports View Module
+ * Cloud9 Reports View Module
  * Financial analytics backed by /api/reports, with CSV export from live data.
  */
 
@@ -46,7 +46,7 @@ export const ReportsModule = {
         <div class="report-header-card">
           <div class="report-title-info">
             <h3>Laporan Ringkasan Keuangan</h3>
-            <p>Periode: <b>${this.getPeriodLabel()}</b> &bull; Dibuat secara otomatis oleh FinCloud Platform</p>
+            <p>Periode: <b>${this.getPeriodLabel()}</b> &bull; Dibuat secara otomatis oleh Cloud9 Platform</p>
           </div>
 
           <div class="report-controls">
@@ -338,7 +338,7 @@ export const ReportsModule = {
 
     const link = document.createElement('a');
     link.setAttribute('href', objectUrl);
-    link.setAttribute('download', `fincloud_laporan_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `cloud9_laporan_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
