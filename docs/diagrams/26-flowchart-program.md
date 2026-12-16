@@ -1,6 +1,6 @@
-# Flowchart Program FinCloud (Cloud9)
+# Flowchart Program Cloud9
 
-Dokumen ini memvisualisasikan **alur program FinCloud** dari dua sudut pandang:
+Dokumen ini memvisualisasikan **alur program Cloud9** dari dua sudut pandang:
 
 1. **Alur pengguna (end-to-end)** — perjalanan dari membuka aplikasi, autentikasi, hingga modul transaksi, laporan, profil, dan logout.
 2. **Alur teknis satu request** — lapisan yang dilewati setiap panggilan API terproteksi (edge → backend → data → observability).
@@ -15,7 +15,7 @@ Semua node dan urutan langkah mengacu pada kode aktual: `frontend/js/{router,sto
 
 ```mermaid
 flowchart TD
-    START(["Buka FinCloud<br/>http://localhost:8080"]) --> LOAD["Muat SPA<br/>Nginx → index.html + ES modules"]
+    START(["Buka Cloud9<br/>http://localhost:8080"]) --> LOAD["Muat SPA<br/>Nginx → index.html + ES modules"]
     LOAD --> GUARD{"Token JWT<br/>ada & valid?"}
     GUARD -- "Tidak" --> LOGIN["#/login"]
     GUARD -- "Ya" --> DASH
@@ -233,7 +233,7 @@ flowchart TD
 | Diagram | Fokus | File sumber |
 |---|---|---|
 | 1 | Alur pengguna & fitur | `frontend/js/router.js`, `auth.js`, `dashboard.js`, `transactions.js`, `reports.js`, `store.js` |
-| 2 | Request lifecycle & guard | `infra/nginx/fincloud-locations.conf`, `backend/src/server.js`, `middleware/{auth,cors}.js`, `routes/*` |
+| 2 | Request lifecycle & guard | `infra/nginx/cloud9-locations.conf`, `backend/src/server.js`, `middleware/{auth,cors}.js`, `routes/*` |
 | 3 | Bukti transaksi | `backend/src/routes/transactions.js`, `backend/src/config/storage.js`, `infra/nginx/*` |
 
 Dokumen terkait:

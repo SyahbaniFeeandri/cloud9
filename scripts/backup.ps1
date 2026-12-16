@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Backup otomatis FinCloud: MariaDB (mariadb-dump/mysqldump) + bucket MinIO.
+    Backup otomatis Cloud9: MariaDB (mariadb-dump/mysqldump) + bucket MinIO.
 
 .DESCRIPTION
     Membuat backup konsisten ke folder bertimestamp:
@@ -28,7 +28,7 @@
     .\scripts\backup.ps1
 
 .EXAMPLE
-    .\scripts\backup.ps1 -OutputRoot D:\backups\fincloud -RetentionDays 14
+    .\scripts\backup.ps1 -OutputRoot D:\backups\cloud9 -RetentionDays 14
 
 .EXAMPLE
     .\scripts\backup.ps1 -SkipStorage -DryRun
@@ -37,8 +37,8 @@
 param(
     [string]$OutputRoot,
     [string]$Database = 'fincloud_db',
-    [string]$DbContainer = 'fincloud-mariadb',
-    [string]$StorageContainer = 'fincloud-minio',
+    [string]$DbContainer = 'cloud9-mariadb',
+    [string]$StorageContainer = 'cloud9-minio',
     [string]$Bucket = 'fincloud-receipts',
     [int]$RetentionDays = 7,
     [string]$MetricsDir,
@@ -50,7 +50,7 @@ $ErrorActionPreference = 'Stop'
 $script:BackupDir = $null
 $script:LogFile = $null
 $script:TempDb = '/tmp/fincloud_db.sql.gz'
-$script:TempStorage = '/tmp/fincloud_receipts.tar.gz'
+$script:TempStorage = '/tmp/cloud9_receipts.tar.gz'
 
 if (-not $MetricsDir) {
     $MetricsDir = Join-Path (Split-Path $PSScriptRoot -Parent) 'infra/node-exporter/textfile'
@@ -138,7 +138,7 @@ function Write-BackupMetrics {
     )
 
     if (-not $MetricsDir) { return }
-    $target = Join-Path $MetricsDir 'fincloud_backup.prom'
+    $target = Join-Path $MetricsDir 'cloud9_backup.prom'
 
     try {
         if (-not (Test-Path -LiteralPath $MetricsDir)) {
@@ -159,9 +159,9 @@ function Write-BackupMetrics {
                 }
                 return 0
             }
-            $lastSuccess = & $readGauge 'fincloud_backup_last_success_timestamp_seconds'
-            $lastDuration = & $readGauge 'fincloud_backup_last_duration_seconds'
-            $lastSize = & $readGauge 'fincloud_backup_last_size_bytes'
+            $lastSuccess = & $readGauge 'cloud9_backup_last_success_timestamp_seconds'
+            $lastDuration = & $readGauge 'cloud9_backup_last_duration_seconds'
+            $lastSize = & $readGauge 'cloud9_backup_last_size_bytes'
         }
         if ($Success -eq 1) {
             if ($Timestamp -gt 0) { $lastSuccess = $Timestamp }
@@ -170,23 +170,23 @@ function Write-BackupMetrics {
         }
 
         $content = @(
-            '# HELP fincloud_backup_last_success_timestamp_seconds Unix timestamp of the last successful FinCloud backup.'
-            '# TYPE fincloud_backup_last_success_timestamp_seconds gauge'
-            ('fincloud_backup_last_success_timestamp_seconds {0:F0}' -f $lastSuccess)
-            '# HELP fincloud_backup_last_attempt_success Whether the most recent backup attempt succeeded (1) or failed (0).'
-            '# TYPE fincloud_backup_last_attempt_success gauge'
-            ('fincloud_backup_last_attempt_success {0}' -f $Success)
-            '# HELP fincloud_backup_last_duration_seconds Duration of the most recent successful backup.'
-            '# TYPE fincloud_backup_last_duration_seconds gauge'
-            ('fincloud_backup_last_duration_seconds {0:F2}' -f $lastDuration)
-            '# HELP fincloud_backup_last_size_bytes Size of the most recent successful database dump.'
-            '# TYPE fincloud_backup_last_size_bytes gauge'
-            ('fincloud_backup_last_size_bytes {0:F0}' -f $lastSize)
+            '# HELP cloud9_backup_last_success_timestamp_seconds Unix timestamp of the last successful Cloud9 backup.'
+            '# TYPE cloud9_backup_last_success_timestamp_seconds gauge'
+            ('cloud9_backup_last_success_timestamp_seconds {0:F0}' -f $lastSuccess)
+            '# HELP cloud9_backup_last_attempt_success Whether the most recent backup attempt succeeded (1) or failed (0).'
+            '# TYPE cloud9_backup_last_attempt_success gauge'
+            ('cloud9_backup_last_attempt_success {0}' -f $Success)
+            '# HELP cloud9_backup_last_duration_seconds Duration of the most recent successful backup.'
+            '# TYPE cloud9_backup_last_duration_seconds gauge'
+            ('cloud9_backup_last_duration_seconds {0:F2}' -f $lastDuration)
+            '# HELP cloud9_backup_last_size_bytes Size of the most recent successful database dump.'
+            '# TYPE cloud9_backup_last_size_bytes gauge'
+            ('cloud9_backup_last_size_bytes {0:F0}' -f $lastSize)
         )
 
         # Write to a temp file first so node-exporter never reads a partial file.
         # Use LF line endings: the Prometheus text format rejects CRLF.
-        $temp = Join-Path $MetricsDir 'fincloud_backup.prom.tmp'
+        $temp = Join-Path $MetricsDir 'cloud9_backup.prom.tmp'
         $payload = (($content -join "`n") + "`n")
         [System.IO.File]::WriteAllText($temp, $payload, [System.Text.Encoding]::ASCII)
         Move-Item -Path $temp -Destination $target -Force
@@ -261,7 +261,7 @@ try {
     }
     $OutputRoot = [System.IO.Path]::GetFullPath($OutputRoot)
 
-    Write-Log "FinCloud backup dimulai. Output: $OutputRoot"
+    Write-Log "Cloud9 backup dimulai. Output: $OutputRoot"
     Write-Log "Database=$Database | DbContainer=$DbContainer | Bucket=$Bucket"
 
     # ------------------------------------------------------------- preflight

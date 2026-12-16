@@ -12,7 +12,7 @@
 
 ## 📌 Tentang Cloud9
 
-**FinCloud** adalah platform manajemen dan pemantauan keuangan pribadi serta tim yang dirancang dengan arsitektur *cloud-native*. FinCloud memberikan visibilitas menyeluruh terhadap arus kas (*cash flow*), pencatatan transaksi masuk dan keluar, penyimpanan digital bukti transaksi (struk pembayaran/faktur) ke object storage berbasis S3, laporan analitik keuangan interaktif, serta kesiapan integrasi monitoring kesehatan infrastruktur cloud secara *real-time*.
+**Cloud9** adalah platform manajemen dan pemantauan keuangan pribadi serta tim yang dirancang dengan arsitektur *cloud-native*. Cloud9 memberikan visibilitas menyeluruh terhadap arus kas (*cash flow*), pencatatan transaksi masuk dan keluar, penyimpanan digital bukti transaksi (struk pembayaran/faktur) ke object storage berbasis S3, laporan analitik keuangan interaktif, serta kesiapan integrasi monitoring kesehatan infrastruktur cloud secara *real-time*.
 
 Platform ini mengusung pendekatan antarmuka modern yang ringan dan responsif tanpa ketergantungan library eksternal yang berat, didukung oleh skema basis data relasional MariaDB dan orkestrasi kontainer Docker.
 
@@ -86,7 +86,7 @@ Berikut adalah pembagian peran dan branch kerja masing-masing anggota tim pengem
 
 ## 🏛️ Arsitektur Sistem
 
-FinCloud mengadopsi pola arsitektur *layered cloud-native* dengan pemisahan tanggung jawab yang jelas:
+Cloud9 mengadopsi pola arsitektur *layered cloud-native* dengan pemisahan tanggung jawab yang jelas:
 
 ```mermaid
 flowchart TB
@@ -103,8 +103,8 @@ flowchart TB
 
     subgraph APP_TIER [" ⚙️ APPLICATION & LOGIC TIER "]
         direction TB
-        FrontendSPA["💻 FinCloud Frontend SPA<br/>HTML5, Vanilla CSS, JS ES6<br/>Internal Port: 80 (static)"]
-        BackendAPI["⚡ FinCloud Backend API<br/>RESTful Service & Business Logic<br/>Internal Port: 5000<br/>• JWT Authentication & RBAC<br/>• Transaction CRUD & Report Analytics<br/>• S3 Client SDK (Upload Manager)<br/>• Metrics Exporter (/metrics)"]
+        FrontendSPA["💻 Cloud9 Frontend SPA<br/>HTML5, Vanilla CSS, JS ES6<br/>Internal Port: 80 (static)"]
+        BackendAPI["⚡ Cloud9 Backend API<br/>RESTful Service & Business Logic<br/>Internal Port: 5000<br/>• JWT Authentication & RBAC<br/>• Transaction CRUD & Report Analytics<br/>• S3 Client SDK (Upload Manager)<br/>• Metrics Exporter (/metrics)"]
     end
 
     subgraph STORAGE_TIER [" 💾 PERSISTENCE & STORAGE TIER "]
@@ -162,7 +162,8 @@ cloud9-fincloudApp/
 │   └── index.html            # Landing status service Nginx
 ├── database/                 # Skema DDL & seed data MariaDB
 │   ├── schema.sql            # Definisi tabel (roles, users, categories, transactions, dll)
-│   └── seed.sql              # Inisialisasi awal roles dan kategori transaksi
+│   ├── seed.sql              # Inisialisasi awal roles dan kategori transaksi
+│   └── migrations/           # Migrasi manual untuk database yang sudah berjalan
 ├── docs/                     # Dokumentasi arsitektur dan perencanaan proyek
 │   ├── 01-charter.md         # Project charter (tujuan, scope, deliverables)
 │   ├── 04-branching-rules.md # Panduan workflow Git tim
@@ -173,12 +174,13 @@ cloud9-fincloudApp/
 │   ├── 23-sop-backup-recovery.md      # SOP backup, restore & disaster recovery
 │   ├── 24-backup-drill-report.md      # Laporan DR drill backup & restore
 │   ├── 25-infrastruktur-finansial-dan-komputasi-cloud.md # Infrastruktur finansial & cloud (+13 diagram)
-│   ├── DOKUMENTASI_LENGKAP.md         # Dokumentasi lengkap proyek FinCloud
+│   ├── DOKUMENTASI_LENGKAP.md         # Dokumentasi lengkap proyek Cloud9
 │   └── diagrams/             # Diagram arsitektur (.mmd & .md) dan ERD
-├── frontend/                 # Aplikasi Single Page Application FinCloud
+├── frontend/                 # Aplikasi Single Page Application Cloud9
 │   ├── index.html            # Entry point SPA (routing container, modals, layouts)
 │   ├── package.json          # Script otomasi serve lokal
 │   ├── README.md             # Dokumentasi modul frontend
+│   ├── assets/               # Logo Cloud9 (ikon sidebar, logo penuh, favicon)
 │   ├── css/                  # Arsitektur CSS modular
 │   │   ├── variables.css     # Tokens warna fintech, dark/light theme, typography
 │   │   ├── base.css          # Layout responsif (sidebar, header, mobile navbar)
@@ -201,10 +203,10 @@ cloud9-fincloudApp/
 │   └── tests/                # Unit test frontend (node --test, 14 tes)
 ├── infra/                    # Konfigurasi infrastruktur
 │   ├── nginx/nginx.conf      # Reverse proxy HTTP (:8080) + HTTPS (:8443)
-│   ├── nginx/fincloud-locations.conf # Routing bersama untuk kedua server
+│   ├── nginx/cloud9-locations.conf # Routing bersama untuk kedua server
 │   ├── nginx/certs/          # Sertifikat TLS (gitignored, generated otomatis)
 │   ├── prometheus/           # prometheus.yml + alert.rules.yml (10 alert)
-│   ├── grafana/              # Provisioning datasource + 3 dashboard FinCloud
+│   ├── grafana/              # Provisioning datasource + 3 dashboard Cloud9
 │   ├── loki/                 # Konfigurasi Loki & Promtail (log terpusat)
 │   └── node-exporter/        # Konfigurasi metrik host
 ├── scripts/                  # Otomasi backup/restore + penjadwalan (lihat scripts/README.md)
@@ -324,6 +326,10 @@ Akses di browser:
 
 ### 2. Menjalankan Seluruh Stack dengan Docker Compose
 
+> 📘 Panduan langkah demi langkah (dari verifikasi instalasi Docker sampai
+> verifikasi akhir + troubleshooting) ada di
+> [`docs/26-docker-setup-tutorial.md`](file:///c:/Users/Feeandri/cloud9-fincloudApp/docs/26-docker-setup-tutorial.md).
+
 **Prasyarat: siapkan `.env` (wajib).** Semua kredensial dibaca dari file ini;
 tidak ada password yang di-hardcode di `docker-compose.yml`.
 
@@ -335,7 +341,7 @@ notepad .env   # isi MARIADB_ROOT_PASSWORD, DB_PASSWORD, JWT_SECRET, MinIO, Graf
 Gunakan secret acak, misalnya `openssl rand -hex 32`. File `.env` sudah
 di-gitignore dan **tidak boleh di-commit**.
 
-Cara paling mudah untuk menjalankan FinCloud (MariaDB + Backend API + MinIO +
+Cara paling mudah untuk menjalankan Cloud9 (MariaDB + Backend API + MinIO +
 Frontend + Nginx edge + Prometheus + Grafana) adalah dari root repositori:
 
 ```powershell
@@ -394,7 +400,7 @@ loopback atau hanya tersedia di jaringan Docker internal.
 ### 2.1 Sertifikat HTTPS (Self-Signed untuk Demo)
 
 Service `certs` membuat sertifikat self-signed pada `docker compose up` pertama
-jika `infra/nginx/certs/fincloud.crt` dan `fincloud.key` belum ada. Folder
+jika `infra/nginx/certs/cloud9.crt` dan `cloud9.key` belum ada. Folder
 tersebut **gitignored** dan tidak boleh di-commit. Sertifikat mencakup
 `DNS:localhost` dan `IP:127.0.0.1`, berlaku 825 hari.
 
@@ -403,7 +409,7 @@ tersebut **gitignored** dan tidak boleh di-commit. Sertifikat mencakup
 Get-ChildItem infra\nginx\certs
 
 # Regenerasi sertifikat (hapus lalu jalankan ulang certs + nginx)
-Remove-Item infra\nginx\certs\fincloud.*
+Remove-Item infra\nginx\certs\cloud9.*
 docker compose up -d certs nginx
 ```
 
@@ -428,7 +434,7 @@ dan di-mount sebagai `/etc/nginx/conf.d/default.conf`.
 | `/nginx-health` | — | Liveness probe container |
 
 Routing di atas berlaku identik pada server HTTP (`:80`) dan HTTPS (`:443`)
-melalui include `infra/nginx/fincloud-locations.conf`.
+melalui include `infra/nginx/cloud9-locations.conf`.
 
 Langkah hardening yang diterapkan:
 
@@ -481,13 +487,13 @@ Stack observability berjalan otomatis bersama `docker compose up -d`:
 1. **Backend** mengekspos `GET /metrics` (format Prometheus) memakai `prom-client`.
 2. **Node Exporter** menyediakan metrik host: CPU, memory, disk, network.
 3. **cAdvisor** menyediakan metrik per container: CPU, memory, filesystem, status.
-4. **Prometheus** melakukan scrape 4 job (`fincloud-backend`, `prometheus`,
+4. **Prometheus** melakukan scrape 4 job (`cloud9-backend`, `prometheus`,
    `node-exporter`, `cadvisor`) setiap 15 detik dan menyimpan TSDB 15 hari.
 5. **Promtail** membaca log seluruh container lewat Docker socket dan mengirimnya ke **Loki** (retensi 7 hari).
 6. **Grafana** menyediakan tiga dashboard yang di-provision otomatis:
-   - **FinCloud Overview** — RED metrics API, DB/storage health, transaksi, auth.
-   - **FinCloud Infrastructure & Containers** — CPU/memory/disk host, network, metrik container.
-   - **FinCloud Logs & Audit Trail** — log semua container, audit trail terstruktur, dan error.
+   - **Cloud9 Overview** — RED metrics API, DB/storage health, transaksi, auth.
+   - **Cloud9 Infrastructure & Containers** — CPU/memory/disk host, network, metrik container.
+   - **Cloud9 Logs & Audit Trail** — log semua container, audit trail terstruktur, dan error.
 
 ```powershell
 # Jalankan hanya stack observability
@@ -505,7 +511,7 @@ docker compose exec prometheus wget -qO- --post-data='' http://localhost:9090/-/
 
 > Audit event ditulis ke tabel `audit_logs` **dan** stdout terstruktur
 > (`{"level":"audit",...}`), sehingga dapat dicari di dashboard
-> **FinCloud Logs & Audit Trail** tanpa membuka database.
+> **Cloud9 Logs & Audit Trail** tanpa membuka database.
 
 > `/metrics` sengaja berada di luar prefix `/api` sehingga **tidak** di-proxy
 > oleh Nginx. Endpoint hanya dapat diakses dari jaringan Docker internal
@@ -516,15 +522,15 @@ docker compose exec prometheus wget -qO- --post-data='' http://localhost:9090/-/
 
 | Metrik | Tipe | Label | Keterangan |
 |---|---|---|---|
-| `fincloud_http_requests_total` | Counter | `method`, `route`, `status` | Total request HTTP (RED metric) |
-| `fincloud_http_request_duration_seconds` | Histogram | `method`, `route`, `status` | Latensi request |
-| `fincloud_transactions_created_total` | Counter | `type` | Transaksi baru (`income`/`expense`) |
-| `fincloud_receipt_uploads_total` | Counter | `result` | Upload struk (`success`/`invalid`/`error`) |
-| `fincloud_receipt_upload_bytes_total` | Counter | — | Total byte struk yang diunggah |
-| `fincloud_auth_attempts_total` | Counter | `result` | Login (`success`/`invalid_credentials`/`invalid_request`/`error`) |
-| `fincloud_db_up` | Gauge | — | Konektivitas MariaDB (1/0) |
-| `fincloud_storage_up` | Gauge | — | Konektivitas MinIO (1/0) |
-| `fincloud_process_*`, `fincloud_nodejs_*` | Gauge/Counter | — | Metrik default Node.js (CPU, memory, event loop lag, GC) |
+| `cloud9_http_requests_total` | Counter | `method`, `route`, `status` | Total request HTTP (RED metric) |
+| `cloud9_http_request_duration_seconds` | Histogram | `method`, `route`, `status` | Latensi request |
+| `cloud9_transactions_created_total` | Counter | `type` | Transaksi baru (`income`/`expense`) |
+| `cloud9_receipt_uploads_total` | Counter | `result` | Upload struk (`success`/`invalid`/`error`) |
+| `cloud9_receipt_upload_bytes_total` | Counter | — | Total byte struk yang diunggah |
+| `cloud9_auth_attempts_total` | Counter | `result` | Login (`success`/`invalid_credentials`/`invalid_request`/`error`) |
+| `cloud9_db_up` | Gauge | — | Konektivitas MariaDB (1/0) |
+| `cloud9_storage_up` | Gauge | — | Konektivitas MinIO (1/0) |
+| `cloud9_process_*`, `cloud9_nodejs_*` | Gauge/Counter | — | Metrik default Node.js (CPU, memory, event loop lag, GC) |
 | `node_cpu_seconds_total`, `node_memory_*`, `node_filesystem_*`, `node_network_*` | Counter/Gauge | `instance`, `mode`, `mountpoint`, `device` | Metrik host dari Node Exporter |
 | `container_cpu_usage_seconds_total`, `container_memory_working_set_bytes`, `container_last_seen` | Counter/Gauge | `service`, `name`, `image` | Metrik per container dari cAdvisor |
 
@@ -547,18 +553,18 @@ ID asli, untuk mencegah ledakan cardinality.
 
 ```promql
 # Request per detik
-sum(rate(fincloud_http_requests_total[5m]))
+sum(rate(cloud9_http_requests_total[5m]))
 
 # Rasio error 5xx
-sum(rate(fincloud_http_requests_total{status=~"5.."}[5m]))
-  / clamp_min(sum(rate(fincloud_http_requests_total[5m])), 0.001)
+sum(rate(cloud9_http_requests_total{status=~"5.."}[5m]))
+  / clamp_min(sum(rate(cloud9_http_requests_total[5m])), 0.001)
 
 # Latensi p95
 histogram_quantile(0.95,
-  sum(rate(fincloud_http_request_duration_seconds_bucket[5m])) by (le))
+  sum(rate(cloud9_http_request_duration_seconds_bucket[5m])) by (le))
 
 # Transaksi dibuat per tipe (1 jam terakhir)
-sum(increase(fincloud_transactions_created_total[1h])) by (type)
+sum(increase(cloud9_transactions_created_total[1h])) by (type)
 ```
 
 ### Alert rules
@@ -566,16 +572,16 @@ sum(increase(fincloud_transactions_created_total[1h])) by (type)
 `infra/prometheus/alert.rules.yml` memuat 10 alert yang dapat dilihat di
 `http://localhost:9090/alerts`:
 
-- `FinCloudBackendDown` — target scrape mati > 1 menit.
-- `FinCloudHighErrorRate` — rasio 5xx > 5% selama 5 menit.
-- `FinCloudHighLatencyP95` — p95 > 1 detik selama 5 menit.
-- `FinCloudDatabaseDown` — `fincloud_db_up == 0` selama 2 menit.
-- `FinCloudStorageDown` — `fincloud_storage_up == 0` selama 2 menit.
-- `FinCloudHostHighCPU` — CPU host > 85% selama 10 menit.
-- `FinCloudHostHighMemory` — memory host > 90% selama 10 menit.
-- `FinCloudHostDiskLow` — disk utama host tersisa < 10% selama 10 menit.
-- `FinCloudNodeExporterDown` — scrape Node Exporter mati > 2 menit.
-- `FinCloudCadvisorDown` — scrape cAdvisor mati > 2 menit.
+- `Cloud9BackendDown` — target scrape mati > 1 menit.
+- `Cloud9HighErrorRate` — rasio 5xx > 5% selama 5 menit.
+- `Cloud9HighLatencyP95` — p95 > 1 detik selama 5 menit.
+- `Cloud9DatabaseDown` — `cloud9_db_up == 0` selama 2 menit.
+- `Cloud9StorageDown` — `cloud9_storage_up == 0` selama 2 menit.
+- `Cloud9HostHighCPU` — CPU host > 85% selama 10 menit.
+- `Cloud9HostHighMemory` — memory host > 90% selama 10 menit.
+- `Cloud9HostDiskLow` — disk utama host tersisa < 10% selama 10 menit.
+- `Cloud9NodeExporterDown` — scrape Node Exporter mati > 2 menit.
+- `Cloud9CadvisorDown` — scrape cAdvisor mati > 2 menit.
 
 > **Loki + Promtail** berjalan di stack ini dengan penyimpanan filesystem dan
 > retensi 7 hari. Log semua container dapat difilter berdasarkan label
@@ -612,7 +618,7 @@ Compose tetap valid untuk host Linux/Docker Engine biasa.
 
 ## 💾 Backup & Disaster Recovery
 
-FinCloud menyediakan otomasi backup untuk **MariaDB** (`fincloud_db`) dan
+Cloud9 menyediakan otomasi backup untuk **MariaDB** (`fincloud_db`) dan
 **bucket MinIO** (`fincloud-receipts`) dalam satu perintah. Dump dibuat dengan
 `--single-transaction` sehingga konsisten tanpa mengunci tabel, lalu diarsipkan
 beserta checksum dan manifest.
@@ -661,7 +667,7 @@ backups/YYYYMMDD-HHMMSS/
 
 ## 🧪 Testing & QA
 
-FinCloud memakai **Node.js built-in test runner** (`node --test`) sehingga tidak
+Cloud9 memakai **Node.js built-in test runner** (`node --test`) sehingga tidak
 ada dependency pengujian tambahan.
 
 ```powershell
@@ -693,12 +699,20 @@ Anda dapat langsung menguji aplikasi dengan mengklik tombol **Demo Login** di ha
 
 | Peran (Role) | Email | Kata Sandi | Akses |
 |---|---|---|---|
-| **USER** | `user@fincloud.local` | `password123` | Manajemen transaksi pribadi, dashboard arus kas, upload struk, ekspor laporan. |
-| **ADMIN** | `admin@fincloud.local` | `password123` | Seluruh fitur USER + visibilitas status infrastruktur cloud dan konfigurasi. |
+| **USER** | `user@cloud9.local` | `password123` | Manajemen transaksi pribadi, dashboard arus kas, upload struk, ekspor laporan. |
+| **ADMIN** | `admin@cloud9.local` | `password123` | Seluruh fitur USER + visibilitas status infrastruktur cloud dan konfigurasi. |
 
-> Akun demo dibuat oleh `database/seed.sql`. Jika volume MariaDB lama masih
-> menyimpan hash password lama, jalankan `docker compose down -v` lalu
-> `docker compose up -d` untuk menginisialisasi ulang database.
+> Akun demo dibuat oleh `database/seed.sql`. Untuk volume MariaDB lama yang
+> masih menyimpan akun `@fincloud.local`, jangan hapus volume. Jalankan migrasi
+> non-destruktif sekali saja:
+>
+> ```bash
+> docker compose exec -T mariadb mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" \
+>   < database/migrations/001-rebrand-cloud9.sql
+> ```
+>
+> Nama database (`fincloud_db`) dan bucket (`fincloud-receipts`) sengaja
+> dipertahankan agar seluruh data lama tetap terbaca.
 
 ---
 
@@ -729,10 +743,11 @@ Mengikuti panduan [`docs/04-branching-rules.md`](file:///c:/Users/Feeandri/cloud
 - 💾 [SOP Backup & Disaster Recovery (docs/23-sop-backup-recovery.md)](file:///c:/Users/Feeandri/cloud9-fincloudApp/docs/23-sop-backup-recovery.md)
 - 🧯 [Laporan DR Drill Backup & Restore (docs/24-backup-drill-report.md)](file:///c:/Users/Feeandri/cloud9-fincloudApp/docs/24-backup-drill-report.md)
 - 🏗️ [Infrastruktur Finansial & Komputasi Cloud (docs/25-infrastruktur-finansial-dan-komputasi-cloud.md)](file:///c:/Users/Feeandri/cloud9-fincloudApp/docs/25-infrastruktur-finansial-dan-komputasi-cloud.md)
+- 🐳 [Tutorial Setup Docker dari Nol (docs/26-docker-setup-tutorial.md)](file:///c:/Users/Feeandri/cloud9-fincloudApp/docs/26-docker-setup-tutorial.md)
 - 🛠️ [Panduan Script Backup & Restore (scripts/README.md)](file:///c:/Users/Feeandri/cloud9-fincloudApp/scripts/README.md)
 - 🧪 [Panduan End-to-End Test (tests/e2e/README.md)](file:///c:/Users/Feeandri/cloud9-fincloudApp/tests/e2e/README.md)
 - 💻 [Dokumentasi Antarmuka Frontend (frontend/README.md)](file:///c:/Users/Feeandri/cloud9-fincloudApp/frontend/README.md)
 
 ---
 
-&copy; 2026 **Team Cloud9** — FinCloud Platform. All rights reserved.
+&copy; 2026 **Team Cloud9** — Cloud9 Platform. All rights reserved.

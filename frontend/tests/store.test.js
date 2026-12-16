@@ -17,7 +17,7 @@ globalThis.window = {
   location: { port: '3000', origin: 'http://localhost:3000' },
   addEventListener: () => {},
   dispatchEvent: (event) => {
-    if (event.type === 'fincloud:unauthorized') unauthorizedEvents += 1;
+    if (event.type === 'cloud9:unauthorized') unauthorizedEvents += 1;
   }
 };
 globalThis.CustomEvent = class CustomEvent {
@@ -33,7 +33,7 @@ function base64url(value) {
 
 const token = `${base64url({ alg: 'HS256' })}.${base64url({
   id: 1,
-  email: 'user@fincloud.local',
+  email: 'user@cloud9.local',
   role: 'USER',
   exp: Math.floor(Date.now() / 1000) + 3600
 })}.signature`;
@@ -42,7 +42,7 @@ const responses = {
   '/auth/login': {
     success: true,
     token,
-    user: { id: 1, name: 'Andi FinCloud', email: 'user@fincloud.local', role: 'USER' }
+    user: { id: 1, name: 'Andi Cloud9', email: 'user@cloud9.local', role: 'USER' }
   },
   '/transactions?limit=8&offset=0': {
     success: true,
@@ -124,11 +124,11 @@ const { FinStore } = await import('../js/store.js');
 const { resolveReceiptUrl } = await import('../js/api.js');
 
 test('Store - login persists the token and user', async () => {
-  const user = await FinStore.login('user@fincloud.local', 'password123');
+  const user = await FinStore.login('user@cloud9.local', 'password123');
 
-  assert.equal(user.name, 'Andi FinCloud');
+  assert.equal(user.name, 'Andi Cloud9');
   assert.equal(FinStore.isAuthenticated(), true);
-  assert.ok(localStorage.getItem('fincloud_token'));
+  assert.ok(localStorage.getItem('cloud9_token'));
 });
 
 test('Store - transactions are normalized for the views', async () => {

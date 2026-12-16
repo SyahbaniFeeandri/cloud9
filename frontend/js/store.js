@@ -1,5 +1,5 @@
 /**
- * FinCloud state store.
+ * Cloud9 state store.
  *
  * All financial data now comes from the Express REST API. The store keeps an
  * in-memory cache so the view modules can stay simple, while every mutation
@@ -17,8 +17,8 @@ import {
 } from './api.js';
 
 const LEGACY_KEYS = [
-  'fincloud_transactions',
-  'fincloud_registered_users'
+  'cloud9_transactions',
+  'cloud9_registered_users'
 ];
 
 // Seed Categories conforming to docs/05-erd-draft.md. These names match the

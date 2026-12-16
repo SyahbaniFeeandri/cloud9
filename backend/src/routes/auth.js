@@ -51,7 +51,7 @@ router.post('/register', async (req, res) => {
 
     const token = jwt.sign(
       { id: newUserId, email, name, role: role.toUpperCase() },
-      process.env.JWT_SECRET || 'fincloud_super_secret_jwt_key_2026_cloud9',
+      process.env.JWT_SECRET || 'cloud9_super_secret_jwt_key_2026_cloud9',
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 
@@ -121,7 +121,7 @@ router.post('/login', async (req, res) => {
 
     const token = jwt.sign(
       { id: user.id, email: user.email, name: user.name, role: user.role },
-      process.env.JWT_SECRET || 'fincloud_super_secret_jwt_key_2026_cloud9',
+      process.env.JWT_SECRET || 'cloud9_super_secret_jwt_key_2026_cloud9',
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
 

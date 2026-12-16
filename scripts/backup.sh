@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# FinCloud automated backup (Linux/macOS/CI).
+# Cloud9 automated backup (Linux/macOS/CI).
 # Mirrors scripts/backup.ps1 and produces the same backup layout.
 #
 # Usage:
@@ -11,17 +11,17 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUTPUT_ROOT="${BACKUP_DIR:-$SCRIPT_DIR/../backups}"
-METRICS_DIR="${FINCLOUD_METRICS_DIR:-$SCRIPT_DIR/../infra/node-exporter/textfile}"
+METRICS_DIR="${CLOUD9_METRICS_DIR:-$SCRIPT_DIR/../infra/node-exporter/textfile}"
 DATABASE="${DB_NAME:-fincloud_db}"
-DB_CONTAINER="${DB_CONTAINER:-fincloud-mariadb}"
-STORAGE_CONTAINER="${STORAGE_CONTAINER:-fincloud-minio}"
+DB_CONTAINER="${DB_CONTAINER:-cloud9-mariadb}"
+STORAGE_CONTAINER="${STORAGE_CONTAINER:-cloud9-minio}"
 BUCKET="${MINIO_BUCKET:-fincloud-receipts}"
 RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-7}"
 SKIP_STORAGE=0
 DRY_RUN=0
 
 TEMP_DB="/tmp/fincloud_db.sql.gz"
-TEMP_STORAGE="/tmp/fincloud_receipts.tar.gz"
+TEMP_STORAGE="/tmp/cloud9_receipts.tar.gz"
 
 log() {
   local level="$1"; shift
@@ -65,19 +65,19 @@ container_running() {
 }
 
 # Publishes backup freshness for node-exporter's textfile collector
-# (infra/node-exporter/textfile/fincloud_backup.prom).
+# (infra/node-exporter/textfile/cloud9_backup.prom).
 write_metrics() {
   local success="$1" duration="${2:-0}" size="${3:-0}"
-  local target="$METRICS_DIR/fincloud_backup.prom"
+  local target="$METRICS_DIR/cloud9_backup.prom"
   local last_success=0 last_duration=0 last_size=0 last=""
 
   mkdir -p "$METRICS_DIR" 2>/dev/null || return 0
   if [[ -f "$target" ]]; then
-    last="$(awk '/^fincloud_backup_last_success_timestamp_seconds /{print $2; exit}' "$target" 2>/dev/null || true)"
+    last="$(awk '/^cloud9_backup_last_success_timestamp_seconds /{print $2; exit}' "$target" 2>/dev/null || true)"
     [[ -n "$last" ]] && last_success="$last"
-    last="$(awk '/^fincloud_backup_last_duration_seconds /{print $2; exit}' "$target" 2>/dev/null || true)"
+    last="$(awk '/^cloud9_backup_last_duration_seconds /{print $2; exit}' "$target" 2>/dev/null || true)"
     [[ -n "$last" ]] && last_duration="$last"
-    last="$(awk '/^fincloud_backup_last_size_bytes /{print $2; exit}' "$target" 2>/dev/null || true)"
+    last="$(awk '/^cloud9_backup_last_size_bytes /{print $2; exit}' "$target" 2>/dev/null || true)"
     [[ -n "$last" ]] && last_size="$last"
   fi
   if [[ "$success" == "1" ]]; then
@@ -88,18 +88,18 @@ write_metrics() {
 
   local tmp="$target.tmp.$$"
   {
-    echo "# HELP fincloud_backup_last_success_timestamp_seconds Unix timestamp of the last successful FinCloud backup."
-    echo "# TYPE fincloud_backup_last_success_timestamp_seconds gauge"
-    echo "fincloud_backup_last_success_timestamp_seconds $last_success"
-    echo "# HELP fincloud_backup_last_attempt_success Whether the most recent backup attempt succeeded (1) or failed (0)."
-    echo "# TYPE fincloud_backup_last_attempt_success gauge"
-    echo "fincloud_backup_last_attempt_success $success"
-    echo "# HELP fincloud_backup_last_duration_seconds Duration of the most recent successful backup."
-    echo "# TYPE fincloud_backup_last_duration_seconds gauge"
-    echo "fincloud_backup_last_duration_seconds $last_duration"
-    echo "# HELP fincloud_backup_last_size_bytes Size of the most recent successful database dump."
-    echo "# TYPE fincloud_backup_last_size_bytes gauge"
-    echo "fincloud_backup_last_size_bytes $last_size"
+    echo "# HELP cloud9_backup_last_success_timestamp_seconds Unix timestamp of the last successful Cloud9 backup."
+    echo "# TYPE cloud9_backup_last_success_timestamp_seconds gauge"
+    echo "cloud9_backup_last_success_timestamp_seconds $last_success"
+    echo "# HELP cloud9_backup_last_attempt_success Whether the most recent backup attempt succeeded (1) or failed (0)."
+    echo "# TYPE cloud9_backup_last_attempt_success gauge"
+    echo "cloud9_backup_last_attempt_success $success"
+    echo "# HELP cloud9_backup_last_duration_seconds Duration of the most recent successful backup."
+    echo "# TYPE cloud9_backup_last_duration_seconds gauge"
+    echo "cloud9_backup_last_duration_seconds $last_duration"
+    echo "# HELP cloud9_backup_last_size_bytes Size of the most recent successful database dump."
+    echo "# TYPE cloud9_backup_last_size_bytes gauge"
+    echo "cloud9_backup_last_size_bytes $last_size"
   } > "$tmp" 2>/dev/null && mv -f "$tmp" "$target" 2>/dev/null || rm -f "$tmp" 2>/dev/null
   return 0
 }
@@ -108,7 +108,7 @@ trap 'write_metrics 0 || true' ERR
 
 command -v docker >/dev/null 2>&1 || die "Docker CLI tidak ditemukan di PATH."
 
-log INFO "FinCloud backup dimulai. Output: $OUTPUT_ROOT"
+log INFO "Cloud9 backup dimulai. Output: $OUTPUT_ROOT"
 log INFO "Database=$DATABASE | DbContainer=$DB_CONTAINER | Bucket=$BUCKET"
 
 docker info >/dev/null 2>&1 || die "Docker daemon tidak berjalan."

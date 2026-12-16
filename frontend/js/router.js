@@ -1,17 +1,17 @@
 /**
- * FinCloud Client-side Router
+ * Cloud9 Client-side Router
  * Manages URL hash navigation between Auth, Dashboard, Transactions, and Reports.
  */
 
 import { FinStore } from './store.js';
 
 export const routes = {
-  '/login': { title: 'Masuk - FinCloud', authRequired: false },
-  '/register': { title: 'Daftar Akun - FinCloud', authRequired: false },
-  '/dashboard': { title: 'Dashboard Finansial - FinCloud', authRequired: true },
-  '/transactions': { title: 'Daftar Transaksi - FinCloud', authRequired: true },
-  '/reports': { title: 'Laporan Keuangan - FinCloud', authRequired: true },
-  '/profile': { title: 'Profil Pengguna - FinCloud', authRequired: true }
+  '/login': { title: 'Masuk - Cloud9', authRequired: false },
+  '/register': { title: 'Daftar Akun - Cloud9', authRequired: false },
+  '/dashboard': { title: 'Dashboard Finansial - Cloud9', authRequired: true },
+  '/transactions': { title: 'Daftar Transaksi - Cloud9', authRequired: true },
+  '/reports': { title: 'Laporan Keuangan - Cloud9', authRequired: true },
+  '/profile': { title: 'Profil Pengguna - Cloud9', authRequired: true }
 };
 
 class Router {

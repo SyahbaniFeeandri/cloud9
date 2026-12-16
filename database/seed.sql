@@ -1,5 +1,5 @@
 -- ============================================
--- FinCloud Database Seed Data
+-- Cloud9 Database Seed Data
 -- ============================================
 
 USE fincloud_db;
@@ -32,11 +32,11 @@ INSERT INTO categories (type, name, icon, color) VALUES
 
 -- 4. Demo Users (Password: password123)
 -- Hash generated using bcrypt salt rounds 10.
--- Regular user: user@fincloud.local / password123
--- Admin user: admin@fincloud.local / password123
+-- Regular user: user@cloud9.local / password123
+-- Admin user: admin@cloud9.local / password123
 INSERT INTO users (id, role_id, name, email, password_hash) VALUES
-(1, 1, 'Andi FinCloud', 'user@fincloud.local', '$2a$10$WZgtILE9KDapHaNJBB1wau36ryF3akgv2a4hz.qNDQav1MW7kvy86'),
-(2, 2, 'System Administrator', 'admin@fincloud.local', '$2a$10$WZgtILE9KDapHaNJBB1wau36ryF3akgv2a4hz.qNDQav1MW7kvy86')
+(1, 1, 'Andi Cloud9', 'user@cloud9.local', '$2a$10$WZgtILE9KDapHaNJBB1wau36ryF3akgv2a4hz.qNDQav1MW7kvy86'),
+(2, 2, 'System Administrator', 'admin@cloud9.local', '$2a$10$WZgtILE9KDapHaNJBB1wau36ryF3akgv2a4hz.qNDQav1MW7kvy86')
 ON DUPLICATE KEY UPDATE name=VALUES(name), password_hash=VALUES(password_hash);
 
 -- 5. Seed Transactions for Demo

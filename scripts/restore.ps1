@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Restore FinCloud dari backup yang dibuat oleh backup.ps1.
+    Restore Cloud9 dari backup yang dibuat oleh backup.ps1.
 
 .DESCRIPTION
     Fitur keamanan:
@@ -17,7 +17,7 @@
     memilih backup terbaru.
 
 .PARAMETER VerifyOnly
-    Restore dump ke database scratch (default fincloud_restore_test), bandingkan
+    Restore dump ke database scratch (default cloud9_restore_test), bandingkan
     row count dengan manifest, lalu hapus database scratch. Tidak menyentuh
     data produksi dan tidak butuh -Force.
 
@@ -36,20 +36,20 @@ param(
     [switch]$Latest,
     [string]$OutputRoot,
     [string]$Database = 'fincloud_db',
-    [string]$DbContainer = 'fincloud-mariadb',
-    [string]$StorageContainer = 'fincloud-minio',
+    [string]$DbContainer = 'cloud9-mariadb',
+    [string]$StorageContainer = 'cloud9-minio',
     [string]$Bucket = 'fincloud-receipts',
     [switch]$DatabaseOnly,
     [switch]$StorageOnly,
     [switch]$Force,
     [switch]$SkipPreBackup,
     [switch]$VerifyOnly,
-    [string]$TargetDatabase = 'fincloud_restore_test'
+    [string]$TargetDatabase = 'cloud9_restore_test'
 )
 
 $ErrorActionPreference = 'Stop'
-$script:TempDb = '/tmp/fincloud_restore.sql.gz'
-$script:TempStorage = '/tmp/fincloud_restore_receipts.tar.gz'
+$script:TempDb = '/tmp/cloud9_restore.sql.gz'
+$script:TempStorage = '/tmp/cloud9_restore_receipts.tar.gz'
 $script:ClientTool = $null
 
 function Write-Step {
@@ -249,7 +249,7 @@ function Restore-Storage {
         throw "Perintah 'tar' tidak ditemukan di host."
     }
 
-    $staging = Join-Path ([System.IO.Path]::GetTempPath()) ('fincloud-restore-' + [guid]::NewGuid().ToString('N'))
+    $staging = Join-Path ([System.IO.Path]::GetTempPath()) ('cloud9-restore-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $staging -Force | Out-Null
 
     try {
@@ -272,10 +272,10 @@ function Restore-Storage {
 }
 
 function Stop-Backend {
-    $wasRunning = Test-ContainerRunning 'fincloud-backend'
+    $wasRunning = Test-ContainerRunning 'cloud9-backend'
     if ($wasRunning) {
         Write-Step 'Menyetop container backend agar tidak ada write selama restore...'
-        Invoke-Docker @('stop', 'fincloud-backend')
+        Invoke-Docker @('stop', 'cloud9-backend')
     } else {
         Write-Step 'Container backend sudah berhenti.' 'WARN'
     }
@@ -287,7 +287,7 @@ function Start-Backend {
 
     if (-not $WasRunning) { return }
     Write-Step 'Menjalankan kembali container backend...'
-    Invoke-Docker @('start', 'fincloud-backend')
+    Invoke-Docker @('start', 'cloud9-backend')
 
     for ($i = 1; $i -le 30; $i++) {
         try {

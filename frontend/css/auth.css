@@ -1,4 +1,4 @@
-/* FinCloud Authentication Pages (Login & Register) */
+/* Cloud9 Authentication Pages (Login & Register) */
 
 .auth-page {
   min-height: 100vh;
@@ -56,12 +56,20 @@
   width: 46px;
   height: 46px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--primary-500), var(--accent-cyan));
+  background: #0b1a2d;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+}
+
+.auth-brand-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .auth-brand-name {

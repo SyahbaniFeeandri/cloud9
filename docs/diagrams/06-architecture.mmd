@@ -1,6 +1,6 @@
 flowchart TB
     %% =========================================================================
-    %% FINCLOUD SYSTEM ARCHITECTURE DIAGRAM
+    %% CLOUD9 SYSTEM ARCHITECTURE DIAGRAM
     %% Components: Frontend, Nginx, Backend, MariaDB, MinIO,
     %%             Prometheus, Node Exporter, cAdvisor, Loki, Promtail, Grafana
     %% =========================================================================
@@ -18,8 +18,8 @@ flowchart TB
 
     subgraph APP_TIER [" ⚙️ APPLICATION & LOGIC TIER "]
         direction TB
-        FrontendSPA["💻 FinCloud Frontend SPA<br/>HTML5, Vanilla CSS, JS ES6<br/>Internal Port: 80 (static)"]
-        BackendAPI["⚡ FinCloud Backend API<br/>RESTful Service & Business Logic<br/>Internal Port: 5000<br/>• JWT Authentication & RBAC<br/>• Transaction CRUD & Report Analytics<br/>• S3 Client SDK (Upload Manager)<br/>• Metrics Exporter (/metrics)"]
+        FrontendSPA["💻 Cloud9 Frontend SPA<br/>HTML5, Vanilla CSS, JS ES6<br/>Internal Port: 80 (static)"]
+        BackendAPI["⚡ Cloud9 Backend API<br/>RESTful Service & Business Logic<br/>Internal Port: 5000<br/>• JWT Authentication & RBAC<br/>• Transaction CRUD & Report Analytics<br/>• S3 Client SDK (Upload Manager)<br/>• Metrics Exporter (/metrics)"]
     end
 
     subgraph STORAGE_TIER [" 💾 PERSISTENCE & STORAGE TIER "]

@@ -170,24 +170,32 @@ img, svg {
   width: 38px;
   height: 38px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--primary-500), var(--accent-cyan));
+  background: #0b1a2d;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .brand-text {
   font-weight: 800;
   font-size: 1.2rem;
   letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #ffffff 30%, var(--primary-300));
+  background: linear-gradient(135deg, #f0f9ff 25%, #7dd3fc 80%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 [data-theme="light"] .brand-text {
-  background: linear-gradient(135deg, var(--primary-900) 30%, var(--primary-600));
+  background: linear-gradient(135deg, #0c4a6e 25%, #0284c7 80%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

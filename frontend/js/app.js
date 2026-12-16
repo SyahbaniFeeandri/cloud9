@@ -1,5 +1,5 @@
 /**
- * FinCloud Main Application Controller
+ * Cloud9 Main Application Controller
  * Handles global modals (Transaction Create/Edit, Receipt Preview, User Profile),
  * Theme Switching, Sidebar Navigation, Toast Notifications, and Route Synchronization.
  */
@@ -11,7 +11,7 @@ import { DashboardModule } from './dashboard.js';
 import { TransactionsModule } from './transactions.js';
 import { ReportsModule } from './reports.js';
 
-class FinCloudApp {
+class Cloud9App {
   constructor() {
     this.currentTxEditingId = null;
     this.currentReceiptFile = null;
@@ -38,7 +38,7 @@ class FinCloudApp {
     window.closeReceiptModal = this.closeReceiptModal.bind(this);
 
     // 4. Central session-expiry handler (dispatched by api.js on HTTP 401).
-    window.addEventListener('fincloud:unauthorized', (event) => {
+    window.addEventListener('cloud9:unauthorized', (event) => {
       this.handleUnauthorized(event.detail);
     });
 
@@ -150,7 +150,7 @@ class FinCloudApp {
         await this.renderProfilePage();
       }
     } catch (error) {
-      if (error?.status === 401) return; // handled by fincloud:unauthorized
+      if (error?.status === 401) return; // handled by cloud9:unauthorized
 
       console.error('Route render error:', error);
       this.renderLoadError(error);
@@ -164,7 +164,7 @@ class FinCloudApp {
     container.innerHTML = `
       <div class="view-loading">
         <div class="loading-spinner"></div>
-        <p>Memuat data dari server FinCloud...</p>
+        <p>Memuat data dari server Cloud9...</p>
       </div>
     `;
   }
@@ -282,7 +282,7 @@ class FinCloudApp {
         logoutBtn.disabled = true;
         await FinStore.logout();
         this._sessionVerified = false;
-        this.showToast('Anda telah keluar dari FinCloud', 'info');
+        this.showToast('Anda telah keluar dari Cloud9', 'info');
         router.navigate('/login');
         logoutBtn.disabled = false;
       });
@@ -624,7 +624,7 @@ class FinCloudApp {
       downloadBtn.onclick = () => {
         const link = document.createElement('a');
         link.href = url;
-        link.download = tx.receiptName || 'struk-fincloud.jpg';
+        link.download = tx.receiptName || 'struk-cloud9.jpg';
         link.target = '_blank';
         link.rel = 'noopener';
         link.click();
@@ -662,7 +662,7 @@ class FinCloudApp {
         const image = document.createElement('img');
         image.id = 'receipt-viewer-img';
         image.className = 'receipt-preview-img';
-        image.alt = 'Bukti Struk Transaksi FinCloud';
+        image.alt = 'Bukti Struk Transaksi Cloud9';
         image.src = receiptUrl;
         image.onerror = () => {
           if (retried) return;
@@ -750,7 +750,7 @@ class FinCloudApp {
 
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">Status Layanan FinCloud</h3>
+            <h3 class="card-title">Status Layanan Cloud9</h3>
             <span class="badge ${apiUp ? 'badge-income' : 'badge-expense'}">${apiUp ? 'Sehat' : 'Tidak Terhubung'}</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.85rem;">
@@ -846,6 +846,6 @@ class FinCloudApp {
 
 // Instantiate and start app
 document.addEventListener('DOMContentLoaded', () => {
-  const app = new FinCloudApp();
+  const app = new Cloud9App();
   app.init();
 });

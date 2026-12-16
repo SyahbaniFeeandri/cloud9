@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# FinCloud restore (Linux/macOS/CI). Mirrors scripts/restore.ps1.
+# Cloud9 restore (Linux/macOS/CI). Mirrors scripts/restore.ps1.
 #
 # Usage:
 #   ./scripts/restore.sh --latest --force
@@ -12,10 +12,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUTPUT_ROOT="${BACKUP_DIR:-$SCRIPT_DIR/../backups}"
 DATABASE="${DB_NAME:-fincloud_db}"
-DB_CONTAINER="${DB_CONTAINER:-fincloud-mariadb}"
-STORAGE_CONTAINER="${STORAGE_CONTAINER:-fincloud-minio}"
+DB_CONTAINER="${DB_CONTAINER:-cloud9-mariadb}"
+STORAGE_CONTAINER="${STORAGE_CONTAINER:-cloud9-minio}"
 BUCKET="${MINIO_BUCKET:-fincloud-receipts}"
-TARGET_DATABASE="${RESTORE_TARGET_DATABASE:-fincloud_restore_test}"
+TARGET_DATABASE="${RESTORE_TARGET_DATABASE:-cloud9_restore_test}"
 
 BACKUP_PATH=""
 USE_LATEST=0
@@ -25,8 +25,8 @@ FORCE=0
 SKIP_PRE_BACKUP=0
 VERIFY_ONLY=0
 
-TEMP_DB="/tmp/fincloud_restore.sql.gz"
-TEMP_STORAGE="/tmp/fincloud_restore_receipts.tar.gz"
+TEMP_DB="/tmp/cloud9_restore.sql.gz"
+TEMP_STORAGE="/tmp/cloud9_restore_receipts.tar.gz"
 CLIENT_TOOL=""
 
 log() {
@@ -207,9 +207,9 @@ restore_storage() {
 
 stop_backend() {
   WAS_RUNNING=0
-  if container_running fincloud-backend; then
+  if container_running cloud9-backend; then
     log INFO "Menyetop backend agar tidak ada write selama restore..."
-    docker stop fincloud-backend >/dev/null || return 1
+    docker stop cloud9-backend >/dev/null || return 1
     WAS_RUNNING=1
   else
     log WARN "Container backend sudah berhenti."
@@ -220,7 +220,7 @@ stop_backend() {
 start_backend() {
   [[ "${WAS_RUNNING:-0}" -eq 1 ]] || return 0
   log INFO "Menjalankan kembali backend..."
-  docker start fincloud-backend >/dev/null || return 1
+  docker start cloud9-backend >/dev/null || return 1
   local i
   for i in $(seq 1 30); do
     if command -v curl >/dev/null 2>&1; then

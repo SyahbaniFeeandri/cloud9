@@ -1,5 +1,5 @@
 /**
- * FinCloud Authentication Logic
+ * Cloud9 Authentication Logic
  * Handles Login, Register, Demo Switchers, Form Validation and Session Storage.
  */
 
@@ -41,11 +41,9 @@ export const AuthModule = {
             <div class="auth-hero-glow"></div>
             <div class="auth-brand">
               <div class="auth-brand-logo">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-                </svg>
+                <img src="assets/cloud9-icon.png" alt="Cloud9">
               </div>
-              <span class="auth-brand-name">FinCloud</span>
+              <span class="auth-brand-name">Cloud9</span>
             </div>
 
             <div class="auth-hero-content">
@@ -55,7 +53,7 @@ export const AuthModule = {
                 </svg>
                 Cloud Financial Architecture
               </div>
-              <h1 class="auth-hero-title">Kelola Keuangan Cerdas dengan <span>FinCloud</span></h1>
+              <h1 class="auth-hero-title">Kelola Keuangan Cerdas dengan <span>Cloud9</span></h1>
               <p class="auth-hero-desc">
                 Platform monitoring arus kas, transaksi multi-kategori, pelaporan instan, dan penyimpanan struk terintegrasi Docker & MinIO.
               </p>
@@ -85,7 +83,7 @@ export const AuthModule = {
             </div>
 
             <div class="auth-hero-footer">
-              <span>&copy; 2026 Cloud9 FinCloud</span>
+              <span>&copy; 2026 Cloud9</span>
               <span>MariaDB &bull; MinIO &bull; JWT Auth</span>
             </div>
           </div>
@@ -96,7 +94,7 @@ export const AuthModule = {
               <div class="auth-box-header">
                 <h2 class="auth-title">${isRegister ? 'Buat Akun Baru' : 'Selamat Datang Kembali'}</h2>
                 <p class="auth-subtitle">
-                  ${isRegister ? 'Daftarkan akun untuk mulai mengelola portofolio keuangan Anda' : 'Masukkan kredensial akun FinCloud Anda untuk melanjutkan'}
+                  ${isRegister ? 'Daftarkan akun untuk mulai mengelola portofolio keuangan Anda' : 'Masukkan kredensial akun Cloud9 Anda untuk melanjutkan'}
                 </p>
               </div>
 
@@ -131,7 +129,7 @@ export const AuthModule = {
                     <span class="input-icon">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                     </span>
-                    <input type="email" id="input-auth-email" class="form-input has-left-icon" placeholder="nama@fincloud.local" value="${isRegister ? '' : 'user@fincloud.local'}" required />
+                    <input type="email" id="input-auth-email" class="form-input has-left-icon" placeholder="nama@cloud9.local" value="${isRegister ? '' : 'user@cloud9.local'}" required />
                   </div>
                   <span class="form-error-msg" id="error-auth-email">Format email tidak valid</span>
                 </div>
@@ -180,7 +178,7 @@ export const AuthModule = {
                 </div>
                 <div class="demo-btn-group">
                   <button type="button" class="demo-account-pill" id="btn-demo-user">
-                    Andi FinCloud <span>Role: USER</span>
+                    Andi Cloud9 <span>Role: USER</span>
                   </button>
                   <button type="button" class="demo-account-pill" id="btn-demo-admin">
                     System Administrator <span>Role: ADMIN</span>
@@ -243,13 +241,13 @@ export const AuthModule = {
 
     if (demoUser) {
       demoUser.addEventListener('click', () =>
-        loginAsDemo('user@fincloud.local', 'password123', 'USER', demoUser)
+        loginAsDemo('user@cloud9.local', 'password123', 'USER', demoUser)
       );
     }
 
     if (demoAdmin) {
       demoAdmin.addEventListener('click', () =>
-        loginAsDemo('admin@fincloud.local', 'password123', 'ADMIN', demoAdmin)
+        loginAsDemo('admin@cloud9.local', 'password123', 'ADMIN', demoAdmin)
       );
     }
 

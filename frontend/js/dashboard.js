@@ -1,5 +1,5 @@
 /**
- * FinCloud Dashboard View Module
+ * Cloud9 Dashboard View Module
  * Renders KPI metrics, canvas charts, recent transactions and live service
  * status using data from /api/dashboard, /api/reports and /api/health.
  */
